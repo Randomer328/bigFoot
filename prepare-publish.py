@@ -12,19 +12,33 @@ if public.is_dir():
     shutil.rmtree(public)
 public.mkdir()
 
-# The original website is published at the site root.
-original=sites/'original'
-pages=['Index.html','about-us.html','services.html','clients.html','career.html','request-a-quote.html','contact-us.html','land-transit.html','freight-forwarding.html','custom-clearance.html','warehousing.html','packers-and-movers.html','other-expertise.html']
-for name in pages:
-    content=(original/name).read_text(encoding='utf-8').replace('Index.html','index.html')
-    (public/('index.html' if name=='Index.html' else name)).write_text(content,encoding='utf-8')
-for name in ['site.css','site.js']:
-    (public/name).write_bytes((original/name).read_bytes())
-shutil.copytree(original/'assets',public/'assets')
+def redirect(target):
+    """A tiny page that forwards old addresses to their new home."""
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}">'
+            f'<title>Bigfoot Group</title></head><body><p><a href="{target}">Continue to Bigfoot Group</a></p>'
+            f'<script>location.replace("{target}"+location.hash)</script></body></html>')
 
-# Every other website is published under its own folder name, e.g. sites/phase5 -> /phase5/.
-for folder in ['phase5','medicare','india','Meats','Australia','mockup']:
+# Every website is published under its own folder name, e.g. sites/BigFootGroup -> /BigFootGroup/.
+main='BigFootGroup'
+for folder in [main,'medicare','india','Meats','Australia','mockup']:
     shutil.copytree(sites/folder,public/folder)
+
+# The bare address opens the main website.
+(public/'index.html').write_text(redirect(main+'/index.html'),encoding='utf-8')
+
+# Old links keep working: /phase5/<page> -> /BigFootGroup/<page>.
+(public/'phase5').mkdir()
+for page in (sites/main).glob('*.html'):
+    (public/'phase5'/page.name).write_text(redirect('../'+main+'/'+page.name),encoding='utf-8')
+
+# Pages of the archived original site forward to their closest Bigfoot Group page.
+for old,new in {'about-us.html':'about-us.html','services.html':'solutions.html','clients.html':'index.html',
+                'career.html':'people.html','request-a-quote.html':'contact.html','contact-us.html':'contact.html',
+                'land-transit.html':'land-transit.html','freight-forwarding.html':'freight-forwarding.html',
+                'custom-clearance.html':'custom-clearance.html','warehousing.html':'warehousing.html',
+                'packers-and-movers.html':'packers-and-movers.html','other-expertise.html':'other-expertise.html'}.items():
+    (public/old).write_text(redirect(main+'/'+new),encoding='utf-8')
 
 class Links(HTMLParser):
     def __init__(self,parent):
