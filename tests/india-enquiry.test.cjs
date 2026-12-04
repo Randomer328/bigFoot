@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {buildEnquiryDraft}=require('../india/enquiry.js');
+const {buildEnquiryDraft}=require('../sites/india/enquiry.js');
 const valid={name:'  Priya  ',email:'priya@example.com',organisation:'A & B',topic:'Cold storage',message:'Store produce & arrange delivery?'};
 test('draft preserves and encodes enquiry details without sending',()=>{
  const draft=buildEnquiryDraft(valid);
