@@ -1,6 +1,6 @@
-"""Regenerate the main navigation in every phase5 page.
+"""Regenerate the main navigation in every BigFootGroup page.
 
-Edit COUNTRIES / ESG / SERVICES below, then run:  python phase5/build-site-nav.py
+Edit COUNTRIES / ESG / SERVICES below, then run:  python sites/BigFootGroup/build-site-nav.py
 Only the contents of <nav id="navigation"> are replaced; the logo and mobile toggle stay as they are.
 It also makes sure each page links site-nav.css/js and the site-wide motion.css/js.
 """
