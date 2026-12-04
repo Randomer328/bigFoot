@@ -6,8 +6,6 @@ Untitled-1.html
 old-site-source.html
 __pycache__/
 node_modules/
-!assets/**
-!dist/assets/**
+!sites/*/assets/**
 
-!india/assets/**
-!dist/india/assets/**
+dist/
