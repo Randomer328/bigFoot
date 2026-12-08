@@ -83,8 +83,9 @@ a:hover>.bf-arrow{transform:translateX(4px)}
 }
 @media (min-width:1201px) and (max-width:1400px){
   .bf-in{grid-template-columns:240px minmax(0,1fr);gap:36px;padding-inline:40px}
-  .bf-esg{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .bf-esg>div:last-child{display:none}
+  .bf-esg{grid-template-columns:repeat(3,minmax(0,1fr)) 220px}
+  .bf-esg>div{padding:0 18px}
+  .bf-esg>div:last-child{padding-right:0}
   .bf-dd[data-dd=group] .bf-in{grid-template-columns:190px minmax(0,1fr);gap:28px}
   .bf-cards{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
   .bf-card li a,.bf-card li span{font-size:13.5px;padding:6px 12px}
