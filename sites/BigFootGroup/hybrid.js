@@ -42,7 +42,7 @@
 })();
 
 (() => {
- document.querySelectorAll('.v3-clients').forEach(section=>{
+ document.querySelectorAll('.v3-clients,[data-logo-scroller]').forEach(section=>{
   const track=section.querySelector('.client-logo-track');
   const button=section.querySelector('[data-client-pause]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -195,7 +195,7 @@
 (() => {
  const mobile=matchMedia('(max-width:980px)');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const strips=document.querySelectorAll('[data-scroll-track],.client-logo-track,.solution-jumps nav,.membership-logos');
+ const strips=document.querySelectorAll('[data-scroll-track],.v3-clients .client-logo-track,.solution-jumps nav,.membership-logos');
  strips.forEach((track,index)=>{
   if(track.dataset.scrollControlsReady)return;
   track.dataset.scrollControlsReady='true';

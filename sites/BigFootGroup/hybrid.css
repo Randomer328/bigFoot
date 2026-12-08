@@ -244,4 +244,19 @@
 /* Separate the requirements CTA from the final service accordion border. */
 .page-solutions .solution-copy>.button{margin-top:28px}
 
-
+/* Cold-chain partner logos, scrolling beneath the solution image. */
+.solution-media{min-width:0;width:100%}
+.partner-carousel{margin-top:32px}
+.partner-carousel .client-scroller-heading{display:flex;flex-wrap:wrap;gap:10px 20px}
+.partner-carousel h3{font-size:26px;line-height:1.2;margin:0}
+.partner-carousel .client-pause{margin:0;cursor:pointer}
+.partner-carousel .client-logo-group{gap:14px;padding-right:14px}
+.partner-tile{flex:none;display:grid;place-items:center;width:160px;height:88px;padding:14px;background:var(--c-paper-0);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:18px;font-weight:700}
+.partner-carousel .partner-tile img{width:100%;height:100%;object-fit:contain}
+@media(max-width:980px){.partner-carousel .client-pause{display:none}}
+/* Keeps scrolling by itself on phones and tablets too; tapping a logo pauses it. */
+@media(max-width:980px) and (prefers-reduced-motion:no-preference){
+ .partner-carousel .client-logo-track.is-scrolling{overflow:hidden}
+ .partner-carousel .is-scrolling .client-marquee{animation-name:client-loop;animation-duration:30s;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+ .partner-carousel .client-logo-group[aria-hidden=true]{display:flex}
+}
