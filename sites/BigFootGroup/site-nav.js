@@ -18,3 +18,25 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.bf-dd')) closeAll(); });
   matchMedia('(min-width:1201px)').addEventListener('change', function () { closeAll(); });
 })();
+
+// Change only the horizontal emphasis; CSS holds the menu height steady.
+(function () {
+  var group = document.querySelector('#bf-group .bf-cards');
+  if (!group) return;
+  var cards = Array.from(group.querySelectorAll('[data-group-country]'));
+  function emphasize(card) {
+    cards.forEach(function (item) { item.classList.toggle('is-focus', item === card); });
+  }
+  cards.forEach(function (card) {
+    card.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'touch') emphasize(card);
+    });
+    card.addEventListener('focusin', function () { emphasize(card); });
+  });
+  group.addEventListener('pointerleave', function () {
+    emphasize(cards.find(function (card) { return card.contains(document.activeElement); }) || cards[0]);
+  });
+  group.addEventListener('focusout', function (event) {
+    if (!group.contains(event.relatedTarget)) emphasize(cards[0]);
+  });
+})();

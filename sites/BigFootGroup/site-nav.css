@@ -45,7 +45,7 @@ a:hover>.bf-arrow{transform:translateX(4px)}
 
   /* Our Group: country cards */
   .bf-dd[data-dd=group] .bf-in{grid-template-columns:220px minmax(0,1fr);gap:40px}
-  .bf-cards{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .bf-cards{display:grid;grid-template-columns:minmax(0,1.75fr) repeat(4,minmax(0,1fr));gap:14px}
   .bf-card{display:flex;flex-direction:column;border:1px solid var(--line);min-width:0}
   .bf-card-h{position:relative;height:128px;overflow:hidden;background:var(--navy);color:var(--c-paper-0);display:flex;align-items:flex-end;gap:10px;padding:14px 16px}
   a.bf-card-h:hover img{transform:scale(1.05)}
@@ -87,7 +87,7 @@ a:hover>.bf-arrow{transform:translateX(4px)}
   .bf-esg>div{padding:0 18px}
   .bf-esg>div:last-child{padding-right:0}
   .bf-dd[data-dd=group] .bf-in{grid-template-columns:190px minmax(0,1fr);gap:28px}
-  .bf-cards{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .bf-cards{grid-template-columns:minmax(0,1.8fr) repeat(4,minmax(0,1fr));gap:12px}
   .bf-card li a,.bf-card li span{font-size:13.5px;padding:6px 12px}
 }
 
@@ -111,3 +111,32 @@ a:hover>.bf-arrow{transform:translateX(4px)}
   .bf-m .country em{margin-left:auto;font-style:normal;font-size:13px;color:var(--red);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){.bf-panel,.bf-panel *,.bf-chev,.bf-card-h img,.bf-dd-btn:after{animation:none!important;transition:none!important}}
+
+/* Country cards expand sideways within a fixed-height menu. */
+@media (min-width:1201px) {
+  #bf-group .bf-cards { display:flex; gap:12px; height:272px; }
+  #bf-group .bf-card {
+    flex:1 1 0;
+    height:272px;
+    min-height:0;
+    min-width:0;
+    transition:flex-grow 280ms cubic-bezier(.2,.7,.2,1), border-color 180ms ease;
+  }
+  #bf-group .bf-card.is-focus { flex-grow:2.4; border-color:var(--red); }
+  #bf-group .bf-card-h { height:128px; flex:none; gap:8px; padding:12px; }
+  #bf-group .bf-card-h b { min-width:0; font-size:18px; line-height:1.2; }
+  #bf-group .bf-card-h em { top:10px; right:10px; font-size:11px; padding:3px 6px; }
+  #bf-group .bf-card ul {
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    scrollbar-width:thin;
+    scrollbar-color:var(--muted) transparent;
+  }
+  #bf-group .bf-card ul.cols { columns:auto; display:block; }
+  #bf-group .bf-card.is-focus ul.cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; }
+  #bf-group .bf-card li { min-width:0; }
+  #bf-group .bf-card li a, #bf-group .bf-card li span { padding:6px 10px; font-size:13px; }
+  #bf-group .bf-card-h.none:focus-visible { outline:2px solid var(--red); outline-offset:-4px; }
+}
+@media (prefers-reduced-motion:reduce) { #bf-group .bf-card { transition:none; } }

@@ -8,8 +8,8 @@ import html, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve().parent
 e = html.escape
-CSS_TAG = '<link rel="stylesheet" href="site-nav.css?v=2"><link rel="stylesheet" href="motion.css?v=3">'
-JS_TAG = '<script src="site-nav.js?v=2" defer></script><script src="motion.js?v=4" defer></script>'
+CSS_TAG = '<link rel="stylesheet" href="site-nav.css?v=6"><link rel="stylesheet" href="motion.css?v=3">'
+JS_TAG = '<script src="site-nav.js?v=5" defer></script><script src="motion.js?v=4" defer></script>'
 CHEV = '<svg class="bf-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARROW = '<span class="bf-arrow" aria-hidden="true">→</span>'
 
@@ -21,15 +21,14 @@ COUNTRIES = [
         ('Bigfoot Medicare', '../medicare/index.html'),
         ('Bigfoot Engineering', 'bigfoot-engineering.html'),
         ('Bigfoot Trading', 'bigfoot-trading.html'),
-        ('LNCST', 'https://www.lncst.edu.sg/'),
-        ('Bigfoot Worldwide', 'bigfoot-worldwide.html'),
-        ('Bigfoot International', 'bigfoot-international.html')]),
+        ('LNCST College', 'https://www.lncst.edu.sg/')]),
     dict(code='IN', name='India', site='../india/index.html', img='assets/menu/in-facility.webp', cos=[
         ('Bigfoot Cold Storage & Warehouse Services', '../india/index.html#cold-storage'),
         ('Bigfoot Logistics India', '../india/index.html#handling-delivery')]),
     dict(code='AU', name='Australia', site='../Australia/index.html', img='assets/menu/au-farm.webp', cos=[
         ('Bigfoot Australia', '../Australia/index.html')]),
     dict(code='MY', name='Malaysia', site=None, img=None, cos=[('Bigfoot Malaysia', None)]),
+    dict(code='ME', name='Middle East', site=None, img=None, cos=[('Bigfoot Middle East', None)]),
 ]
 ESG = [  # heading, heading link, child, child link, description
     ('Environment', 'esg.html#environment', 'Sustainability', 'sustainability.html', 'Fleet, energy and emissions.'),
@@ -59,10 +58,10 @@ def build(page):
     for c in COUNTRIES:
         head = f'<span class="bf-code">{c["code"]}</span><b>{c["name"]}</b><em>{"Visit site" if c["site"] else "Coming soon"}</em>'
         img = f'<img src="{c["img"]}" alt="" loading="lazy">' if c['img'] else ''
-        head = f'<a class="bf-card-h" href="{c["site"]}">{img}{head}</a>' if c['site'] else f'<div class="bf-card-h none">{head}</div>'
+        head = f'<a class="bf-card-h" href="{c["site"]}">{img}{head}</a>' if c['site'] else f'<div class="bf-card-h none" tabindex="0" role="group" aria-label="{c["name"]} — coming soon">{head}</div>'
         lis = ''.join((f'<li>{a(h, e(n))}</li>' if h else f'<li><span>{e(n)}</span></li>') for n, h in c['cos'])
         cols = ' class="cols"' if len(c['cos']) > 4 else ''
-        cards += f'<div class="bf-card">{head}<ul{cols}>{lis}</ul></div>'
+        cards += f'<div class="bf-card{" is-focus" if c["code"] == "SG" else ""}" data-group-country="{c["code"]}">{head}<ul{cols}>{lis}</ul></div>'
         if c['site']:
             mob += f'<a class="country" href="{c["site"]}"><span class="bf-code">{c["code"]}</span>{c["name"]}<em>Visit site</em></a>'
         else:
@@ -71,7 +70,7 @@ def build(page):
         links += [h for _, h in c['cos'] if h]
     group = dd('group', 'Our Group',
                f'<div class="bf-in"><div class="bf-intro"><span class="k">Our group</span><h3>One Vision. Many Ventures. Lasting Impact.</h3>'
-               f'<p>Four countries, one group. Choose a country to visit its website.</p><a href="index.html#group">Explore our group</a></div>'
+               f'<p>Explore our group across countries and regions.</p><a href="index.html#group">Explore our group</a></div>'
                f'<div class="bf-cards">{cards}</div></div>', mob, links)
 
     # ---- ESG ----
