@@ -107,3 +107,66 @@ footer{border-top:4px solid var(--bigfoot-blue)}
 .values .value:focus-visible{outline:2px solid #155b9f;outline-offset:4px}
 .step .step-booking-link{display:inline-flex;margin-top:18px;font-size:14px;padding:0;min-height:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#155b9f}
 @media(prefers-reduced-motion:reduce){.values .value{transition:none}.values .value:hover,.values .value:focus-visible{transform:none}}
+
+/* ==========================================================================
+   FINAL PALETTE: white, red and orange. This block decides every colour.
+   White  = all backgrounds and cards.
+   Red    = highlighted text, links and buttons.
+   Orange = graphic accents only (icons, rules, shapes), never small text.
+   Bigfoot blue is allowed in one place: section heading text.
+   Body copy and hairlines are neutral grey.
+   ========================================================================== */
+body.medicare{--red:#c4262e;--red-dark:#a01c24;--orange:#ee6418;--heading-blue:#155b9f;--ink:#2b2b2b;--muted:#5e5e5e;--line:#e6e6e6;--accent:var(--red);--detail:var(--red);--soft:#fff;--navy:#fff;--bigfoot-red:var(--red);background:#fff;color:var(--ink)}
+.medicare :focus-visible,.medicare .values .value:focus-visible,.medicare .appointment-lift:focus-visible,.medicare .appointment-glow:focus-visible{outline-color:var(--orange)}
+
+/* White surfaces, separated by hairlines */
+.medicare .utility,.medicare .header,.medicare .care-hero,.medicare .care-shortcuts,.medicare .section,.medicare .section.soft:not(#services),.medicare #about,.medicare #services,.medicare #care,.medicare footer{background:#fff;color:var(--ink)}
+.medicare .utility{border-bottom:1px solid var(--line);color:var(--muted)}
+.medicare .header,.medicare .brand-label{border-color:var(--line)}
+.medicare .section{border-top:1px solid var(--line)}
+.medicare .process{padding-bottom:90px}
+.medicare .care-growth:before,.medicare .care-portrait:after{display:none}
+.medicare footer{border-top:4px solid var(--orange)}
+.medicare .care-hero{padding-bottom:70px}
+.medicare .care-shortcuts{padding-top:0}
+.medicare .ribbon a:nth-child(n),.medicare .panel,.medicare .extra-services article:nth-child(n),.medicare .value:nth-child(n),.medicare .step,.medicare .group-context-cards article:nth-child(n),.medicare .future-card,.medicare .community-photo,.medicare .story-gallery figure:nth-child(n),.medicare .faqs details,.medicare .contact-grid,.medicare .portrait-note,.medicare .portrait-badge{background:#fff;border:1px solid var(--line)!important;box-shadow:none;color:var(--ink)}
+.medicare .ribbon a:nth-child(n),.medicare .value:nth-child(n),.medicare .future-card{border-top:4px solid var(--orange)!important}
+.medicare .ribbon a:hover{filter:none;border-color:var(--orange)!important}
+.medicare .values .value:hover,.medicare .values .value:focus-visible{box-shadow:0 14px 30px #0000001a}
+.medicare .portrait-note{box-shadow:0 12px 30px #0000001a}
+.medicare .photo-note{background:#fff;color:var(--muted);border:1px solid var(--line);border-bottom:4px solid var(--orange)}
+.medicare .contact-details{background:#fff;color:var(--ink)}
+.medicare .contact-row,.medicare .future-footnote{border-color:var(--line)}
+.medicare .story-gallery figure:nth-child(2) img{background:#fff}
+
+/* Neutral copy */
+.medicare .hero h1,.medicare h3,.medicare .portrait-note strong,.medicare .ribbon strong,.medicare .extra-services article:nth-child(n) h3,.medicare .values .value h3,.medicare .future-card h3{color:var(--ink)}
+.medicare p,.medicare .hero p,.medicare .values .value p,.medicare .contact-copy>p,.medicare .contact-copy .notice,.medicare .hero-reassurance,.medicare .photo-signoff,.medicare .portrait-note div>span,.medicare .ribbon small,.medicare .gallery figcaption,.medicare .contact-row dt,.medicare .contact-row small,.medicare .future-footnote{color:var(--muted)}
+
+/* Bigfoot blue: section heading text only */
+.medicare .section h2{color:var(--heading-blue)}
+
+/* Red: highlighted text and actions */
+.medicare .hero h1 em,.medicare .section .eyebrow,.medicare .care-kicker,.medicare .portrait-badge,.medicare .brand-label strong,.medicare .photo-note strong,.medicare .link,.medicare .step .step-booking-link,.medicare .gentle-link,.medicare .faqs p a,.medicare .step:nth-child(n) small,.medicare .value:nth-child(n) .num,.medicare .group-context-cards article:nth-child(n)>span,.medicare .community-photo figcaption>span,.medicare .future-tag{color:var(--red)}
+.medicare .gentle-link{border-color:var(--red)}
+.medicare .btn,.medicare .tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.medicare .btn:hover,.medicare .header .appointment-glow:hover,.medicare .header .appointment-glow:focus-visible,.medicare .contact-copy .btn:not(.light):hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.medicare .header .appointment-glow:hover,.medicare .header .appointment-glow:focus-visible{box-shadow:0 0 0 5px #c4262e26}
+.medicare .appointment-lift:hover,.medicare .appointment-lift:focus-visible{box-shadow:0 9px 22px #00000026}
+.medicare .contact-copy .btn.light,.medicare .contact-copy .btn.light:hover{background:#fff;border-color:var(--red);color:var(--red)}
+.medicare .tab[aria-selected=false]{background:#fff;border-color:var(--line);color:var(--ink)}
+.medicare .tab[aria-selected=false]:hover{border-color:var(--red)}
+
+/* Orange: graphic accents */
+.medicare .dot,.medicare .reassurance-dot,.medicare .portrait-shape{background:var(--orange)}
+.medicare .care-kicker>span,.medicare .ribbon a:nth-child(n) b,.medicare .future-icon,.medicare .faqs summary:after{color:var(--orange)}
+.medicare .ribbon a:nth-child(n) .service-symbol,.medicare .heart-icon,.medicare .checks li:before{background:#fff;color:var(--orange)}
+.medicare .ribbon a:nth-child(n) .service-symbol,.medicare .heart-icon{border:1px solid var(--orange)}
+.medicare .checks li:before{padding-left:0}
+.medicare .care-kicker,.medicare .panel-body li,.medicare .step:nth-child(n) small,.medicare .value:nth-child(n) .num,.medicare .future-tag{background:#fff;border:1px solid var(--orange)}
+.medicare .panel-body li{color:var(--ink)}
+.medicare .float-contact{background:var(--orange);color:#fff;box-shadow:0 4px 15px #00000030}
+@media(max-width:760px){.medicare .process{padding-bottom:65px}.medicare .care-hero{padding-bottom:60px}}
+/* One red for every section label, and a neutral mobile menu ring. */
+.medicare .section .eyebrow.eyebrow,.medicare #about .eyebrow,.medicare #care .eyebrow{color:var(--red)}
+.medicare .menu{border-color:var(--line)}
