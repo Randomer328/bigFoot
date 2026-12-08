@@ -260,3 +260,6 @@
  .partner-carousel .is-scrolling .client-marquee{animation-name:client-loop;animation-duration:30s;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
  .partner-carousel .client-logo-group[aria-hidden=true]{display:flex}
 }
+
+/* Temporary space until a photo is supplied. */
+.image-placeholder{display:grid;place-items:center;background:var(--c-blue-100-23);border:2px dashed var(--c-blue-300-3);color:var(--navy);font-size:24px;font-weight:600}
