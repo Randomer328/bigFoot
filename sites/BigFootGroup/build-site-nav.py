@@ -20,7 +20,7 @@ COUNTRIES = [
         ('Bigfoot Meats', '../Meats/index.html'),
         ('Bigfoot Medicare', '../medicare/index.html'),
         ('Bigfoot Engineering', 'bigfoot-engineering.html'),
-        ('Bigfoot Trading', 'bigfoot-trading.html'),
+        ('Bigfoot Trading', 'https://mateennasrie.github.io/bigfoot-trade/'),
         ('LNCST College', 'https://www.lncst.edu.sg/')]),
     dict(code='IN', name='India', site='../india/index.html', img='assets/menu/in-facility.webp', cos=[
         ('Bigfoot Cold Storage & Warehouse Services', '../india/index.html#cold-storage'),
