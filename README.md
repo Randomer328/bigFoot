@@ -30,3 +30,7 @@ To preview locally, serve the `sites/` folder, e.g. `python -m http.server 8766 
 ## Main-site chat assistant
 
 The Bigfoot Group pages include a lightweight, rule-based assistant for service questions, price ranges and preparing enquiries. Edit the empty price ranges and FAQs in `sites/BigFootGroup/chatbot-config.js`. No API or LLM is used. See [assistant editing and verification](docs/chatbot.md).
+
+## Main-site search metadata
+
+Publishing adds absolute canonical URLs to BigFootGroup pages, an XML sitemap at `/bigFoot/sitemap.xml`, and Organization JSON-LD on the homepage. Edit `seo-config.json` when the live domain or published business details change. Metadata is generated in `dist/`; source pages and sibling websites are preserved. See [SEO setup and verification](docs/seo.md).

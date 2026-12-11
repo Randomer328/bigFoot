@@ -1,0 +1,20 @@
+{
+  "site_url": "https://randomer328.github.io/bigFoot/BigFootGroup/",
+  "organization": {
+    "name": "Bigfoot Group",
+    "logo": "assets/images/bigfoot-logo-color.png",
+    "email": "enquiries@bigfoot.com.sg",
+    "telephone": "+6598995999",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8 Joo Koon Road",
+      "addressLocality": "Singapore",
+      "postalCode": "628972",
+      "addressCountry": "SG"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/big-foot-logistic/",
+      "https://www.facebook.com/BigfootGroups"
+    ]
+  }
+}
