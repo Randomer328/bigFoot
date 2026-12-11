@@ -26,3 +26,7 @@ python prepare-publish.py
 `dist/` is build output and is not committed.
 
 To preview locally, serve the `sites/` folder, e.g. `python -m http.server 8766 --directory sites`, then open http://localhost:8766/BigFootGroup/.
+
+## Main-site chat assistant
+
+The Bigfoot Group pages include a lightweight, rule-based assistant for service questions, price ranges and preparing enquiries. Edit the empty price ranges and FAQs in `sites/BigFootGroup/chatbot-config.js`. No API or LLM is used. See [assistant editing and verification](docs/chatbot.md).
