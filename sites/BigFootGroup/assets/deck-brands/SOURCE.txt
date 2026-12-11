@@ -2,3 +2,6 @@ Source: Big-Foot-Logistic-Pte-Ltd-Enterprise-50-Awards-2026 Official Deck 1.pdf
 Page 42: Trusted by Top Brands.
 Embedded brand images extracted without redrawing or recolouring.
 The orange M mark is retained as supplied; its company name is not stated in the deck.
+
+PSA and Greenlab replaced with transparent files supplied by the user.
+All logos are trimmed and centred on one 440x180 canvas, area-balanced, so they display at a consistent size.
