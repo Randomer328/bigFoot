@@ -86,30 +86,91 @@
 .shp-voyage-ship svg{width:18px;height:18px}
 @keyframes shp-sail{from{left:15%}to{left:85%}}
 
-/* ---------- Services: three columns, two container cards each ---------- */
-.shp-services{padding:95px 0 105px;background:var(--shp-mist)}
-.shp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:22px}
-.shp-col{--c:var(--shp-ocean);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;scroll-margin-top:110px}
-.shp-col-export{--c:#14606c}
-.shp-col-customs{--c:#1c3b50}
-.shp-col-head{padding:0 4px 10px;border-bottom:3px solid var(--c)}
-.shp-col-plate{display:inline-block;padding:4px 9px;border-radius:4px;background:var(--c);color:#fff;font-size:11px;font-weight:600}
-.shp-col-head h3{font-family:var(--shp-display);font-weight:600;font-size:44px;line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:20px 0 8px;color:var(--shp-ink)}
-.shp-col-tag{font-size:12px;color:var(--shp-tide);margin-bottom:12px!important}
-.shp-col-lead{font-size:16px;line-height:1.55;color:var(--shp-muted);max-width:400px}
-.shp-col:target .shp-col-head{border-bottom-color:var(--shp-signal)}
 
-.shp-box{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:26px 26px 28px;border-radius:8px;color:#fff;overflow:hidden;
-  background:repeating-linear-gradient(90deg,#ffffff00 0 12px,#ffffff0e 12px 14px,#00000014 14px 16px),var(--c);
-  border-top:7px solid #00000030;border-bottom:7px solid #00000030;transition:transform .25s,box-shadow .25s}
-.shp-box:before{content:'';position:absolute;top:20px;right:22px;width:26px;height:26px;border-radius:4px;border:2px solid #ffffff30;background:linear-gradient(#ffffff30,#ffffff30) center/2px 100% no-repeat}
-.shp-box:hover{transform:translateY(-4px);box-shadow:0 16px 30px #041a282e}
-.shp-box-plate{display:inline-block;padding:4px 9px;border-radius:4px;background:var(--shp-signal);color:var(--shp-abyss);font-size:11px;font-weight:600}
-.shp-box h4{font-family:var(--shp-display);font-weight:600;font-size:27px;line-height:1.05;letter-spacing:.015em;text-transform:uppercase;margin:auto 0 10px;padding-top:30px}
-.shp-box p{font-size:15px;line-height:1.6;color:#cfe2e8}
-.shp-col-link{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:14px;margin-top:6px;padding:6px 0;font-size:14px;font-weight:650;color:var(--shp-ink);border-bottom:1px solid #b5cdd2}
+.shp-col-link{display:inline-flex;align-items:center;gap:14px;margin-top:6px;padding:6px 0;font-size:14px;font-weight:650;color:var(--shp-ink);border-bottom:1px solid #b5cdd2}
 .shp-col-link span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--shp-signal);color:var(--shp-abyss);font-size:14px;transition:transform .2s}
 .shp-col-link:hover span{transform:translate(2px,-2px)}
+/* ---------- Services v3: import / export card ---------- */
+.shp-daynote{padding:6px 11px;border-radius:999px;background:var(--shp-foam);color:var(--shp-tide);font-size:11px;white-space:nowrap}
+.shp-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;counter-reset:s;position:relative}
+.shp-step{position:relative;display:flex;flex-direction:column;padding:20px 18px 20px;border-radius:10px;background:var(--shp-mist);border-top:4px solid var(--shp-ocean)}
+.shp-step:not(:last-child):after{content:'';position:absolute;top:22px;right:-12px;width:10px;height:10px;border-top:2px solid var(--shp-signal);border-right:2px solid var(--shp-signal);transform:rotate(45deg);z-index:2}
+.shp-step-n{font-size:11px;color:var(--shp-tide)}
+.shp-when{align-self:flex-start;margin:8px 0 0;padding:3px 8px;border-radius:4px;background:var(--shp-signal);color:var(--shp-abyss);font-size:10.5px;font-weight:600;letter-spacing:.02em}
+.shp-step h4{font-family:var(--shp-display);font-weight:600;font-size:26px;line-height:1.05;letter-spacing:.015em;text-transform:uppercase;margin:12px 0 12px;color:var(--shp-ink)}
+.shp-step ul{display:grid;gap:8px}
+.shp-step li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.5;color:var(--shp-muted)}
+.shp-step li:before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--shp-sea)}
+.shp-flow{background:#fff;border:1px solid var(--shp-line);border-radius:18px;padding:44px 44px 26px;box-shadow:0 18px 44px -28px #072a3e55}
+.shp-dir+.shp-dir{margin-top:46px;padding-top:46px;border-top:2px solid var(--shp-line)}
+.shp-dir-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,360px);align-items:center;gap:20px;margin-bottom:22px}
+.shp-dir-n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--shp-ocean);color:#fff;font-size:13px;box-shadow:inset 0 -3px 0 var(--shp-signal)}
+.shp-dir-head h3{font-family:var(--shp-display);font-weight:600;font-size:clamp(42px,4.2vw,60px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;color:var(--shp-ink)}
+.shp-dir-head h3+p{margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--shp-tide)}
+.shp-dir-line{color:var(--shp-muted);font-size:15.5px;padding-bottom:4px}
+.shp-accs{display:grid;gap:12px}
+.shp-acc{border:1px solid var(--shp-line);border-radius:12px;background:var(--shp-mist);overflow:hidden;transition:background .2s,border-color .2s}
+.shp-acc[open]{background:#fff;border-color:var(--shp-ocean)}
+.shp-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;transition:background .2s}
+.shp-acc summary::-webkit-details-marker{display:none}
+.shp-acc summary:hover{background:var(--shp-foam)}
+.shp-acc summary:focus-visible{outline:3px solid var(--shp-signal);outline-offset:-3px}
+.shp-acc[open] summary{box-shadow:inset 0 -3px 0 var(--shp-signal)}
+.shp-acc-t{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.shp-acc-t b{font-family:var(--shp-display);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--shp-ink)}
+.shp-acc-t small{font-size:14.5px;color:var(--shp-muted)}
+.shp-acc-i{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--shp-ocean)}
+.shp-acc-i:before,.shp-acc-i:after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#fff;transition:transform .25s}
+.shp-acc-i:after{transform:rotate(90deg)}
+.shp-acc[open] .shp-acc-i{background:var(--shp-signal)}
+.shp-acc[open] .shp-acc-i:before,.shp-acc[open] .shp-acc-i:after{background:var(--shp-abyss)}
+.shp-acc[open] .shp-acc-i:after{transform:rotate(0)}
+.shp-acc-body{padding:24px 22px 24px}
+.shp-acc-body .shp-daynote{display:inline-block;margin-bottom:16px}
+.shp-flow>.shp-route-foot{margin-top:36px}
+.shp-docs{margin-top:26px;padding-top:22px;border-top:1px dashed var(--shp-line)}
+.shp-docs>p{margin-bottom:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--shp-tide)}
+.shp-docs ul{display:flex;flex-wrap:wrap;gap:8px}
+.shp-docs li{padding:7px 12px;border:1px solid var(--shp-line);border-radius:999px;background:#fff;font-size:13.5px;color:var(--shp-ink)}
+.shp-route-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--shp-line)}
+.shp-route-foot p{font-size:13px;color:var(--shp-muted)}
+.shp-route-foot .shp-col-link{margin-top:0}
+
+.shp-customs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;margin-top:26px;padding:38px 38px;border-radius:14px;color:#fff;
+  background:repeating-linear-gradient(90deg,#ffffff00 0 12px,#ffffff0b 12px 14px),linear-gradient(120deg,var(--shp-abyss),#0a3550)}
+.shp-customs-tag{display:inline-block;margin-bottom:14px;padding:4px 9px;border-radius:4px;background:var(--shp-signal);color:var(--shp-abyss);font-size:11px;font-weight:600}
+.shp-customs h3{font-family:var(--shp-display);font-weight:600;font-size:clamp(34px,3.4vw,46px);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin-bottom:12px}
+.shp-customs-copy>p:not(.shp-customs-tag){color:#bcd3dc;font-size:16px;max-width:430px;margin-bottom:18px}
+.shp-col-link-light{color:#fff;border-bottom-color:#ffffff40}
+.shp-customs-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shp-customs-list li{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid #ffffff22;border-radius:8px;background:#ffffff0d}
+.shp-customs-list b{font-size:15.5px;font-weight:650}
+.shp-customs-list span{font-size:13px;color:#a9c6d1}
+.shp-also{margin-top:22px;font-size:14.5px;color:var(--shp-muted)}
+.shp-also a{color:var(--shp-ink);font-weight:650;border-bottom:1px solid #b5cdd2}
+.shp-also a:hover{border-bottom-color:var(--shp-signal)}
+
+@media(max-width:1100px){
+  .shp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shp-step:not(:last-child):after{display:none}
+  .shp-customs{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:900px){
+  .shp-dir-head{grid-template-columns:auto minmax(0,1fr)}
+  .shp-dir-line{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .shp-flow{padding:26px 16px 18px;border-radius:14px}
+  .shp-dir+.shp-dir{margin-top:34px;padding-top:34px}
+  .shp-acc summary{padding:15px 16px}
+  .shp-acc-t{flex-direction:column;gap:2px}
+  .shp-acc-t b{font-size:25px}
+  .shp-acc-body{padding:18px 14px}
+  .shp-steps{grid-template-columns:1fr}
+  .shp-customs{padding:26px 20px}
+  .shp-customs-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.shp-acc summary,.shp-acc-i:before,.shp-acc-i:after{transition:none}}
 
 /* ---------- Closing band ---------- */
 .shp-cta{position:relative;isolation:isolate;overflow:hidden;padding:85px 0;background:linear-gradient(120deg,var(--shp-abyss) 0%,#06324a 100%);color:#fff}
@@ -128,17 +189,9 @@
 @media(min-width:1500px){.shp .container{width:calc(100% - 160px);max-width:1680px}}
 @media(max-width:1100px){
   .shp .container{width:calc(100% - 64px)}
-  .shp-grid{column-gap:16px}
-  .shp-col-head h3{font-size:38px}
-  .shp-box{padding:24px 22px 26px}
-  .shp-box h4{font-size:24px}
 }
 @media(max-width:900px){
   .shp-head{grid-template-columns:1fr;gap:18px}
-  .shp-grid{display:flex;flex-direction:column;gap:48px}
-  .shp-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:14px}
-  .shp-col-head,.shp-col-link{grid-column:1/-1}
-  .shp-box{min-height:210px}
   .shp-cta-inner{flex-direction:column;align-items:flex-start;gap:32px}
 }
 @media(max-width:700px){
@@ -156,20 +209,15 @@
   .shp-services{padding:64px 0}
   .shp-cta{padding:64px 0}
   .shp-head{margin-bottom:34px}
-  .shp-col{grid-template-columns:1fr}
-  .shp-col-head h3{font-size:36px}
-  .shp-box{min-height:0}
-  .shp-box h4{font-size:24px;padding-top:24px}
   .shp-head h2,.shp-cta h2{font-size:clamp(42px,11vw,56px)}
   .shp-head>p{font-size:17px}
-  .shp-box h3{font-size:30px}
   .shp-cta .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .shp-hero-route path,.shp-voyage-ship{animation:none}
   .shp-voyage-ship{left:50%}
-  .shp .button,.shp .button.quote-shine:after,.shp-box,.shp-col-link span{transition:none}
-  .shp .button.quote-shine:hover,.shp-box:hover{transform:none}
+  .shp .button,.shp .button.quote-shine:after,.shp-col-link span{transition:none}
+  .shp .button.quote-shine:hover{transform:none}
 }
 </style><link rel="stylesheet" href="site-nav.css?v=6"><link rel="stylesheet" href="motion.css?v=3"><script src="site-nav.js?v=5" defer></script><script src="motion.js?v=4" defer></script></head><body class="page-bigfoot-shipping"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html" aria-label="Bigfoot home"><img src="assets/images/bigfoot-logo-color.png" alt="Bigfoot — Supply Chain Enablers" class="brand-logo" loading="eager"></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button><nav id="navigation" aria-label="Main navigation"><a href="index.html#who-we-are">Who We Are</a><a href="solutions.html">What We Do</a><div class="bf-dd" data-dd="services"><button class="bf-dd-btn" type="button" aria-expanded="false" aria-controls="bf-services">Services <svg class="bf-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="bf-panel" id="bf-services"><div class="bf-d"><div class="bf-in"><div class="bf-intro"><span class="k">Services</span><h3>Beyond Logistics.</h3><p>Other services run by the group.</p></div><div class="bf-svc"><a href="../Meats/index.html"><b>Bigfoot Meats SG</b><small>Online meat store</small></a><a href="index.html#bigfoot-telco"><b>Bigfoot Telco</b><small>M1 prepaid distribution</small></a></div></div></div><div class="bf-m"><a href="../Meats/index.html">Bigfoot Meats SG</a><a href="index.html#bigfoot-telco">Bigfoot Telco</a></div></div></div><div class="bf-dd" data-dd="group"><button class="bf-dd-btn is-current" type="button" aria-expanded="false" aria-controls="bf-group">Our Group <svg class="bf-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="bf-panel" id="bf-group"><div class="bf-d"><div class="bf-in"><div class="bf-intro"><span class="k">Our group</span><h3>One Vision. Many Ventures. Lasting Impact.</h3><p>Explore our group across countries and regions.</p><a href="index.html#group">Explore our group</a></div><div class="bf-cards"><div class="bf-card is-focus" data-group-country="SG"><a class="bf-card-h" href="index.html"><img src="assets/menu/sg-fleet.webp" alt="" loading="lazy"><span class="bf-code">SG</span><b>Singapore</b><em>Visit site</em></a><ul class="cols"><li><a href="index.html">Bigfoot Logistic</a></li><li><a href="bigfoot-shipping.html" aria-current="page">Bigfoot Shipping</a></li><li><a href="../Meats/index.html">Bigfoot Meats</a></li><li><a href="../medicare/index.html">Bigfoot Medicare</a></li><li><a href="bigfoot-engineering.html">Bigfoot Engineering</a></li><li><a href="https://mateennasrie.github.io/bigfoot-trade/" target="_blank" rel="noopener">Bigfoot Trading</a></li><li><a href="https://www.lncst.edu.sg/" target="_blank" rel="noopener">LNCST College</a></li></ul></div><div class="bf-card" data-group-country="IN"><a class="bf-card-h" href="../india/index.html"><img src="assets/menu/in-facility.webp" alt="" loading="lazy"><span class="bf-code">IN</span><b>India</b><em>Visit site</em></a><ul><li><a href="../india/index.html#cold-storage">Bigfoot Cold Storage &amp; Warehouse Services</a></li><li><a href="../india/index.html#handling-delivery">Bigfoot Logistics India</a></li></ul></div><div class="bf-card" data-group-country="AU"><a class="bf-card-h" href="../Australia/index.html"><img src="assets/menu/au-farm.webp" alt="" loading="lazy"><span class="bf-code">AU</span><b>Australia</b><em>Visit site</em></a><ul><li><a href="../Australia/index.html">Bigfoot Australia</a></li></ul></div><div class="bf-card" data-group-country="MY"><div class="bf-card-h none" tabindex="0" role="group" aria-label="Malaysia — coming soon"><span class="bf-code">MY</span><b>Malaysia</b><em>Coming soon</em></div><ul><li><span>Bigfoot Malaysia</span></li></ul></div><div class="bf-card" data-group-country="ME"><div class="bf-card-h none" tabindex="0" role="group" aria-label="Middle East — coming soon"><span class="bf-code">ME</span><b>Middle East</b><em>Coming soon</em></div><ul><li><span>Bigfoot Middle East</span></li></ul></div></div></div></div><div class="bf-m"><a href="index.html#group">Explore our group</a><a class="country" href="index.html"><span class="bf-code">SG</span>Singapore<em>Visit site</em></a><a class="sub" href="index.html">Bigfoot Logistic</a><a class="sub" href="bigfoot-shipping.html" aria-current="page">Bigfoot Shipping</a><a class="sub" href="../Meats/index.html">Bigfoot Meats</a><a class="sub" href="../medicare/index.html">Bigfoot Medicare</a><a class="sub" href="bigfoot-engineering.html">Bigfoot Engineering</a><a class="sub" href="https://mateennasrie.github.io/bigfoot-trade/" target="_blank" rel="noopener">Bigfoot Trading</a><a class="sub" href="https://www.lncst.edu.sg/" target="_blank" rel="noopener">LNCST College</a><a class="country" href="../india/index.html"><span class="bf-code">IN</span>India<em>Visit site</em></a><a class="sub" href="../india/index.html#cold-storage">Bigfoot Cold Storage &amp; Warehouse Services</a><a class="sub" href="../india/index.html#handling-delivery">Bigfoot Logistics India</a><a class="country" href="../Australia/index.html"><span class="bf-code">AU</span>Australia<em>Visit site</em></a><a class="sub" href="../Australia/index.html">Bigfoot Australia</a><div class="row country"><span class="bf-code">MY</span>Malaysia<span class="bf-soon">Site soon</span></div><div class="row sub">Bigfoot Malaysia</div><div class="row country"><span class="bf-code">ME</span>Middle East<span class="bf-soon">Site soon</span></div><div class="row sub">Bigfoot Middle East</div></div></div></div><div class="bf-dd" data-dd="esg"><button class="bf-dd-btn" type="button" aria-expanded="false" aria-controls="bf-esg">ESG <svg class="bf-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="bf-panel" id="bf-esg"><div class="bf-d"><div class="bf-in"><div class="bf-intro"><span class="k">ESG</span><h3>Moving Forward Responsibly.</h3><p>How we look after the environment, our people and the way we run the business.</p><a href="esg.html">ESG overview</a></div><div class="bf-esg"><div><span class="n">01</span><a class="h" href="esg.html#environment">Environment</a><p>Fleet, energy and emissions.</p><a class="c" href="sustainability.html">Sustainability</a></div><div><span class="n">02</span><a class="h" href="esg.html#social">Social</a><p>People and the communities we serve.</p><a class="c" href="community.html">Community</a></div><div><span class="n">03</span><a class="h" href="esg.html#governance">Governance</a><p>Safety, compliance and conduct.</p><a class="c" href="safety.html">Safety</a></div><div><img src="assets/menu/esg-solar.webp" alt="Solar panels on the Bigfoot headquarters roof" loading="lazy"></div></div></div></div><div class="bf-m"><div class="head">Environment</div><a href="esg.html#environment">Environment overview</a><a class="sub" href="sustainability.html">Sustainability</a><div class="head">Social</div><a href="esg.html#social">Social overview</a><a class="sub" href="community.html">Community</a><div class="head">Governance</div><a href="esg.html#governance">Governance overview</a><a class="sub" href="safety.html">Safety</a></div></div></div><a href="people.html">Career</a><a class="button nav-contact quote-shine" href="contact.html?topic=Logistics">Request a Quote<span aria-hidden="true">↗</span></a></nav></header><main id="main" class="shp">
 <section class="shp-hero" aria-labelledby="shp-hero-title">
@@ -192,29 +240,40 @@
 <section class="shp-services" id="shipping-services" aria-labelledby="shp-services-title">
 <div class="container">
 <div class="shp-head">
-<div><p class="hy-kicker">Our Services</p><h2 id="shp-services-title">Three Priorities.<br><em>One Connected Shipment.</em></h2></div>
-<p>Start with the movement your business needs.</p>
+<div><p class="hy-kicker">Our Services</p><h2 id="shp-services-title">Pick Your Route.<br><em>We Handle The Rest.</em></h2></div>
+<p>Tell us which way your cargo is moving and how it ships. Customs clearance is built into every shipment.</p>
 </div>
-<div class="shp-grid">
-<section class="shp-col shp-col-import" id="shipping-import" aria-labelledby="shp-import-title">
-<header class="shp-col-head"><span class="shp-col-plate shp-mono">01 · IMP</span><h3 id="shp-import-title">Import</h3><p class="shp-col-tag shp-mono">From origin to arrival.</p><p class="shp-col-lead">Coordinate incoming air and ocean freight around your cargo, timing and destination.</p></header>
-<article class="shp-box"><span class="shp-box-plate shp-mono">IMP-01</span><h4>Air &amp; Ocean Freight</h4><p>Choose a transport mode that fits the shipment. Full-container loads, smaller consolidated consignments and temperature-sensitive cargo each call for suitable handling and routing.</p></article>
-<article class="shp-box"><span class="shp-box-plate shp-mono">IMP-02</span><h4>Consolidation &amp; Delivery</h4><p>Connect collection, consolidation, port or airport handling and onward delivery around one shipment plan.</p></article>
-<a class="shp-col-link" href="contact.html">Discuss Import<span aria-hidden="true">↗</span></a>
-</section>
-<section class="shp-col shp-col-export" id="shipping-export" aria-labelledby="shp-export-title">
-<header class="shp-col-head"><span class="shp-col-plate shp-mono">02 · EXP</span><h3 id="shp-export-title">Export</h3><p class="shp-col-tag shp-mono">Your next market starts here.</p><p class="shp-col-lead">Plan outbound movements with the right route, documents and delivery arrangements.</p></header>
-<article class="shp-box"><span class="shp-box-plate shp-mono">EXP-01</span><h4>Port-to-Port &amp; Door-to-Door</h4><p>Coordinate the journey from collection to destination, with air, ocean and onward transport requirements considered together.</p></article>
-<article class="shp-box"><span class="shp-box-plate shp-mono">EXP-02</span><h4>FCL, LCL &amp; Multimodal</h4><p>Discuss full-container loads, less-than-container loads, consolidation and combined transport where appropriate for the goods and schedule.</p></article>
-<a class="shp-col-link" href="contact.html">Discuss Export<span aria-hidden="true">↗</span></a>
-</section>
-<section class="shp-col shp-col-customs" id="shipping-customs" aria-labelledby="shp-customs-title">
-<header class="shp-col-head"><span class="shp-col-plate shp-mono">03 · CUS</span><h3 id="shp-customs-title">Customs Clearance</h3><p class="shp-col-tag shp-mono">Clarity at the border.</p><p class="shp-col-lead">Bring documentation and clearance requirements into the shipment plan from the start.</p></header>
-<article class="shp-box"><span class="shp-box-plate shp-mono">CUS-01</span><h4>Import &amp; Export Declarations</h4><p>Prepare the shipment information and supporting documents required for customs declarations and the applicable clearance process.</p></article>
-<article class="shp-box"><span class="shp-box-plate shp-mono">CUS-02</span><h4>Documentation Support</h4><p>Invoices, packing lists, bills of lading or air waybills and relevant permits help build a complete documentation package. Requirements depend on the cargo and route.</p></article>
-<a class="shp-col-link" href="contact.html">Discuss Customs Clearance<span aria-hidden="true">↗</span></a>
-</section>
+
+<div class="shp-flow">
+<div class="shp-dir" id="shipping-import"><div class="shp-dir-head"><span class="shp-dir-n shp-mono">01</span><div><h3>Import</h3><p class="shp-mono">Into Singapore</p></div><p class="shp-dir-line">Cargo coming in. Pick how it ships to see the steps.</p></div><div class="shp-accs">
+<details class="shp-acc" name="shp-import"><summary><span class="shp-acc-t"><b>Sea · FCL</b><small>Your cargo fills a container on its own.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><ol class="shp-steps" style="--n:4"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><span class="shp-when shp-mono">1–3 days before arrival</span><h4>Prepare</h4><ul><li>We receive the arrival notice and freight invoice</li><li>Check your invoice and packing list</li><li>Pay the carrier and release the D/O</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><span class="shp-when shp-mono">1–2 days before arrival</span><h4>Arrival notice</h4><ul><li>You get the notice with customs documents; we flag anything missing</li><li>Customs entry filed through TradeNet</li><li>Delivery time agreed with you</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><span class="shp-when shp-mono">1–3 days to off-load</span><h4>Vessel arrives</h4><ul><li>We track berthing and container discharge</li><li>Ready for customs inspection if Singapore authorities call for one</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><span class="shp-when shp-mono">2–3 days available</span><h4>Delivery</h4><ul><li>Truck goes out to your warehouse once the container is gated out</li><li>Proof of delivery (POD) sent to you</li><li>Empty container picked up, normally 24 hrs after delivery</li></ul></li></ol><div class="shp-docs"><p class="shp-mono">Documents along the way</p><ul><li>Bill of Lading</li><li>Commercial Invoice</li><li>Packing List</li><li>Arrival Notice</li><li>Delivery Order (DO)</li><li>Import Permit</li><li>Cargo Release Note</li></ul></div></div></details>
+<details class="shp-acc" name="shp-import"><summary><span class="shp-acc-t"><b>Sea · LCL</b><small>Your cargo shares a container with others.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><ol class="shp-steps" style="--n:4"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><span class="shp-when shp-mono">1–3 days before arrival</span><h4>Prepare</h4><ul><li>We receive the arrival notice and freight invoice</li><li>Check your invoice and packing list</li><li>Pay the carrier and release the D/O</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><span class="shp-when shp-mono">1–2 days before arrival</span><h4>Arrival notice</h4><ul><li>You get the notice with customs documents; we flag anything missing</li><li>Customs entry filed through TradeNet</li><li>Delivery time agreed with you</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><span class="shp-when shp-mono">3–6 days at the CFS</span><h4>Unstuffing</h4><ul><li>We track berthing and the unstuffing schedule at the CFS warehouse</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><span class="shp-when shp-mono">Within 48 hrs of unstuffing</span><h4>Delivery</h4><ul><li>Cargo cleared and delivered to you</li><li>Proof of delivery (POD) sent to you</li></ul></li></ol><div class="shp-docs"><p class="shp-mono">Documents along the way</p><ul><li>Bill of Lading</li><li>Commercial Invoice</li><li>Packing List</li><li>Arrival Notice</li><li>Delivery Order (DO)</li><li>Import Permit</li><li>Cargo Release Note</li></ul></div></div></details>
+<details class="shp-acc" name="shp-import"><summary><span class="shp-acc-t"><b>Air</b><small>Time-sensitive cargo moving by air.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><ol class="shp-steps" style="--n:5"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><h4>Pre-alert</h4><ul><li>We receive the pre-alert from origin</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><h4>Flight arrives</h4><ul><li>We track the inbound flight</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><h4>Permit declaration</h4><ul><li>Import permit declared for your shipment</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><h4>Cargo release</h4><ul><li>Cargo released from the airport</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">05</span><h4>Delivery &amp; billing</h4><ul><li>Delivered to your consignee, then invoiced</li></ul></li></ol></div></details>
+</div></div>
+<div class="shp-dir" id="shipping-export"><div class="shp-dir-head"><span class="shp-dir-n shp-mono">02</span><div><h3>Export</h3><p class="shp-mono">Out of Singapore</p></div><p class="shp-dir-line">Cargo going out. Pick how it ships to see the steps.</p></div><div class="shp-accs">
+<details class="shp-acc" name="shp-export"><summary><span class="shp-acc-t"><b>Sea · FCL</b><small>Your cargo fills a container on its own.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><p class="shp-daynote shp-mono">Day 0 = sailing day</p><ol class="shp-steps" style="--n:5"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><span class="shp-when shp-mono">Day −14 to −10</span><h4>Booking</h4><ul><li>You place the booking</li><li>Send us the commercial invoice, packing list and shipping instructions</li><li>Booking confirmation issued with trucking dates</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><span class="shp-when shp-mono">Day −5 to −4</span><h4>Pick up</h4><ul><li>Empty container collected from the container yard</li><li>Delivered to your premises</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><span class="shp-when shp-mono">Day −4 to −3</span><h4>Loading</h4><ul><li>You load the cargo</li><li>Final VGM and shipping details submitted</li><li>Export declaration and approvals arranged</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><span class="shp-when shp-mono">Day −3</span><h4>CY closing</h4><ul><li>Laden container gated in before the terminal cut-off</li><li>Permit conditions complied with</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">05</span><span class="shp-when shp-mono">Day 0</span><h4>Sailing</h4><ul><li>Vessel departure confirmed</li><li>B/L or sea waybill issued after onboard confirmation</li></ul></li></ol><div class="shp-docs"><p class="shp-mono">Documents along the way</p><ul><li>Shipping Instruction</li><li>Commercial Invoice</li><li>Packing List</li><li>Export Permit (if applicable)</li><li>Booking Confirmation</li><li>Container Loading Report</li><li>Verified Gross Mass (VGM)</li><li>B/L Draft Approval</li><li>Final Bill of Lading</li><li>Certificate of Origin (if requested)</li></ul></div></div></details>
+<details class="shp-acc" name="shp-export"><summary><span class="shp-acc-t"><b>Sea · LCL</b><small>Your cargo shares a container with others.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><p class="shp-daynote shp-mono">Day 0 = sailing day</p><ol class="shp-steps" style="--n:5"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><span class="shp-when shp-mono">Day −14 to −10</span><h4>Booking</h4><ul><li>You place the booking</li><li>Send us the commercial invoice, packing list and shipping instructions</li><li>Booking confirmation issued with pickup date and CFS cut-off</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><span class="shp-when shp-mono">Day −5 to −4</span><h4>Pick up</h4><ul><li>We arrange pickup of the empty container and delivery to your premises</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><span class="shp-when shp-mono">Day −4 to −3</span><h4>CFS closing</h4><ul><li>You load the goods and we deliver them to the container terminal</li><li>Final CCAM and VGM provided</li><li>Export declaration must be ready when the truck enters the CFS</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><span class="shp-when shp-mono">Day −3</span><h4>Loading</h4><ul><li>CFS loads the goods into the container and delivers it to the terminal</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">05</span><span class="shp-when shp-mono">Day 0</span><h4>Sailing</h4><ul><li>Sailing confirmed</li><li>B/L or sea waybill issued after onboard confirmation</li></ul></li></ol><div class="shp-docs"><p class="shp-mono">Documents along the way</p><ul><li>Shipping Instruction</li><li>Commercial Invoice</li><li>Packing List</li><li>Export Permit (if applicable)</li><li>Booking Confirmation</li><li>Verified Gross Mass (VGM)</li><li>B/L Draft Approval</li><li>Final Bill of Lading</li><li>Certificate of Origin (if requested)</li></ul></div></div></details>
+<details class="shp-acc" name="shp-export"><summary><span class="shp-acc-t"><b>Air</b><small>Time-sensitive cargo moving by air.</small></span><span class="shp-acc-i" aria-hidden="true"></span></summary><div class="shp-acc-body"><ol class="shp-steps" style="--n:5"><li class="shp-step"><span class="shp-step-n shp-mono">01</span><h4>Shipping instruction</h4><ul><li>You send us your shipping instruction</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">02</span><h4>Airline booking</h4><ul><li>We book space with the airline</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">03</span><h4>Permit declaration</h4><ul><li>Export permit declared for your shipment</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">04</span><h4>Cargo acceptance</h4><ul><li>Cargo accepted by the airline</li></ul></li><li class="shp-step"><span class="shp-step-n shp-mono">05</span><h4>Departure &amp; billing</h4><ul><li>Flight departs, air waybill (AWB) issued, then invoiced</li></ul></li></ol></div></details>
+</div></div>
+<div class="shp-route-foot"><p>Timings are a guide and depend on the carrier, port and cargo.</p><a class="shp-col-link" href="contact.html?topic=Logistics">Get a quote for your shipment<span aria-hidden="true">↗</span></a></div>
 </div>
+
+<div class="shp-customs" id="shipping-customs">
+<div class="shp-customs-copy">
+<p class="shp-mono shp-customs-tag">Included in every shipment</p>
+<h3>Customs Brokerage &amp; Compliance</h3>
+<p>Our customs specialists keep your cargo clearing smoothly and compliantly, so you can navigate regulations with confidence.</p>
+</div>
+<ul class="shp-customs-list">
+<li><b>Permit declarations</b><span>Import and export</span></li>
+<li><b>TradeNet submission</b><span>Filed for you</span></li>
+<li><b>Trade documentation</b><span>Processed and checked</span></li>
+<li><b>GST &amp; duty management</b><span>Handled on your behalf</span></li>
+<li><b>Customs compliance</b><span>Ongoing support</span></li>
+<li><b>Controlled &amp; regulated cargo</b><span>Handled with care</span></li>
+</ul>
+</div>
+<p class="shp-also">Also from Bigfoot: <a href="land-transit.html">Land transit &amp; haulage</a> for the road leg, and <a href="freight-forwarding.html">Freight forwarding</a> for the full picture.</p>
 </div>
 </section>
 
