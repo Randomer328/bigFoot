@@ -63,3 +63,6 @@
 .medicare #care .value h3{color:#fff}
 .medicare #care .value p{color:#fff;opacity:.92}
 .medicare #care .value .num{background:#ffffff16;border:1px solid #ffffff5c;color:#fff}
+/* service-tab photos keep their own shape: no grey box around them */
+.medicare .panel>img{width:auto;height:auto;max-width:100%;max-height:480px;min-height:0;background:none;object-fit:contain;justify-self:center;align-self:center;border-radius:12px}
+@media(max-width:760px){.medicare .panel>img{max-height:380px;height:auto}}
