@@ -80,6 +80,6 @@ test('haulage has no invented range and adding it preserves transport and other 
  const bot=createAssistant(config);
  assert.match(bot.respond('haulage price').text,/not been added/i);
  bot.respond('/request');assert.match(bot.respond('service:land').text,/type of transport/i);
- bot.respond('/reset');bot.respond('/request');bot.respond('service:storage');
- bot.respond('12 cartons');bot.respond('Joo Koon');assert.match(bot.respond('One month').summary,/Warehousing/);
+ bot.respond('/reset');bot.respond('/request');bot.respond('service:freight');
+ bot.respond('12 cartons');bot.respond('Joo Koon');assert.match(bot.respond('One month').summary,/Freight forwarding/);
 });

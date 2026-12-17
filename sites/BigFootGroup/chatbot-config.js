@@ -22,7 +22,7 @@
       {id: 'customs', title: 'Customs clearance', keywords: ['customs', 'clearance', 'permit'], page: 'custom-clearance.html',
         description: 'Help coordinating cargo clearance requirements. The team can confirm the documents needed for your specific shipment.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per shipment', note: ''}},
-      {id: 'storage', title: 'Warehousing', keywords: ['warehouse', 'warehousing', 'storage', 'cold storage', 'pallet'], page: 'warehousing.html',
+      {id: 'storage', title: 'Warehousing', enquiry: 'warehouse', keywords: ['warehouse', 'warehousing', 'storage', 'cold storage', 'pallet'], page: 'warehousing.html',
         description: 'Warehousing and storage enquiries. Tell us your goods, volume, required temperature and storage duration so the team can advise.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per pallet / month', note: ''}},
       {id: 'moving', title: 'Packing & moving', keywords: ['packing', 'packers', 'moving', 'movers', 'relocation'], page: 'packers-and-movers.html',
@@ -35,6 +35,44 @@
     // Department questionnaires are enquiry requirements, not promises of availability.
     // Add future departments here and set the relevant service's enquiry key.
     enquiryFlows: {
+      warehouse: {
+        title: 'Warehouse rental enquiry',
+        source: 'Q&A WAREHOUSE RENTAL questionnaire supplied by the business; no rental rates, availability or minimum terms supplied.',
+        fields: [
+          {id: 'goods', label: 'Goods / storage quantity and layout', question: 'What goods do you want to store? Include pallets/cartons, CBM or square feet, dimensions/weight if known, and any racking or floor-storage preference.', placeholder: 'Goods, pallets/cartons, CBM/sq ft, racking/floor'},
+          {id: 'facility', label: 'Storage environment', question: 'What storage environment do you need? Our team will confirm suitability and available space.', options: [
+            {value: 'ambient', label: 'Ambient'}, {value: 'aircon', label: 'Air-conditioned'},
+            {value: 'temperature', label: 'Temperature-sensitive / discuss requirements'}, {value: 'unsure', label: 'Not sure yet'}
+          ]},
+          {id: 'timing', label: 'Storage start / duration', question: 'When do you need storage, for how long, and is it temporary or ongoing? You can say not sure if the dates are not fixed.', placeholder: 'Start date, duration, temporary or ongoing'},
+          {id: 'activity', label: 'Inbound / outbound activity', question: 'What inbound and outbound activity do you expect?', options: [
+            {value: 'occasional', label: 'Storage / occasional movements'}, {value: 'regular', label: 'Regular inbound and outbound'},
+            {value: 'container', label: 'Container arrivals'}, {value: 'unsure', label: 'Not sure yet'}
+          ]},
+          {id: 'support', label: 'Additional support', question: 'Do you need warehouse handling/reporting support, transportation, or will you make your own arrangements?', options: [
+            {value: 'none', label: 'No extra support / own arrangements'}, {value: 'handling', label: 'Warehouse handling / reporting'},
+            {value: 'transport', label: 'Transportation'}, {value: 'both', label: 'Handling and transportation'}, {value: 'unsure', label: 'Not sure yet'}
+          ]},
+          {id: 'temperature', label: 'Temperature requirements', question: 'What temperature conditions and product instructions should our team assess? You can say not sure if the requirements are still being confirmed.', when: [
+            {field: 'facility', values: ['temperature']},
+            {fields: ['goods'], keywords: ['temperature sensitive', 'refrigerated', 'chilled', 'frozen', 'cold storage']}
+          ]},
+          {id: 'special', label: 'Special handling / cargo assessment', question: 'Please describe the hazardous, flammable, fragile or special handling requirements and any safety/handling documents for our team to assess.', when: [
+            {fields: ['goods'], keywords: ['hazardous', 'flammable', 'fragile', 'dangerous goods', 'dg']}
+          ]},
+          {id: 'movements', label: 'Inbound / outbound movement details', question: 'How often will goods arrive and leave, and how many inbound/outbound movements per month? Will they arrive by container, truck or van? Mention container unstuffing if needed.', when: [
+            {field: 'activity', values: ['regular', 'container']}, {fields: ['goods'], keywords: ['container', 'containers']}
+          ]},
+          {id: 'handling', label: 'Warehouse handling support', question: 'What handling or reporting support is needed? Mention forklift handling, picking/packing, labelling/repacking, inventory/WMS reports or access during operating hours. The team will confirm arrangements.', when: [
+            {field: 'support', values: ['handling', 'both']}
+          ]},
+          {id: 'transport', label: 'Transport details', question: 'What transportation support and usual delivery locations do you need? Mention any urgent or same-day delivery request for the team to confirm.', when: [
+            {field: 'support', values: ['transport', 'both']}
+          ]},
+          {id: 'commercial', label: 'Commercial preferences', question: 'Any preferred budget, pricing basis (per pallet, CBM, square foot or dedicated space), monthly quotation or contract/billing requirements? Skip if none are set.', placeholder: 'Optional budget, pricing basis, billing requirements', optional: true},
+          {id: 'contact', label: 'Company / business / contact details', question: 'Share your company, business type, contact name and an email address or phone number. You may skip and add these in the email draft.', placeholder: 'Company/business, name, email or phone', optional: true, validate: 'contact'}
+        ]
+      },
       haulage: {
         title: 'Haulage enquiry',
         source: 'BigFoot Haulage Enquiry Form Short supplied by the business; internal staff, quotation and booking fields excluded.',
@@ -104,6 +142,8 @@
       }
     },
     faqs: [
+      {keywords: ['storage charges', 'per cbm', 'per square foot', 'dedicated warehouse space'], answer: 'For a warehouse rental quotation, you may request a basis of per pallet, per CBM, per square foot or dedicated space. Share your preferred budget, duration, monthly quotation and billing requirements. Our team must confirm the actual rates, available space and contract terms.'},
+      {keywords: ['warehouse facilities', 'warehouse access', 'wms', 'inventory reporting'], answer: 'Tell us whether you need ambient or air-conditioned space, forklift handling, inventory/WMS reporting or access during warehouse operating hours. These are enquiry requirements; the team will confirm facilities, access arrangements and availability.'},
       {keywords: ['haulage requirements', 'haulage enquiry', 'detention', 'waiting time'], answer: 'For a haulage enquiry, share the movement type, cargo/container details, pickup and delivery addresses/site contacts, dates/time slots, frequency and loading/unloading responsibility. Add any waiting, detention or special handling requirements. Our team will confirm arrangements and any applicable charges.'},
       {keywords: ['vehicle options', 'vehicles', 'truck sizes'], answer: 'For a transport enquiry, you can request 10 ft, 14 ft or 24 ft trucks, refrigerated or tailgate options, or ask for help choosing. Tell us the cargo and site restrictions; our team must confirm vehicle suitability and availability.'},
       {keywords: ['temperature logs', 'temperature records', 'temperature monitoring'], answer: 'Tell us the required transport temperature and whether you need monitoring, logs, before/after delivery records, or food-safety and cleaning documentation. Our team will confirm what can be provided for the job.'},

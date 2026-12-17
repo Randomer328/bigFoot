@@ -1,7 +1,7 @@
 /* Only this small launcher runs on page load. The conversation loads on demand. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const version = 'haulage-20261217';
+  const version = 'warehouse-20261217';
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'bf-chat-launch';

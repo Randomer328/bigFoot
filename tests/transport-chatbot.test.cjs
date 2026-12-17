@@ -116,9 +116,9 @@ test('reset clears transport data and unrecognised choices cannot bypass a step'
 
 test('other departments keep the existing enquiry and no prices are invented', () => {
   const bot = createAssistant(config);
-  bot.respond('/request'); bot.respond('service:storage');
+  bot.respond('/request'); bot.respond('service:freight');
   bot.respond('20 cartons'); bot.respond('Joo Koon');
-  assert.match(bot.respond('One month').summary, /Warehousing/);
+  assert.match(bot.respond('One month').summary, /Freight forwarding/);
   assert.match(bot.respond('truck price').text, /not been added/i);
   assert.ok(config.enquiryFlows.transport.fields.every(f => f.id && f.question && f.label));
 });

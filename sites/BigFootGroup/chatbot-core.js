@@ -18,7 +18,8 @@
           let position = text.indexOf(needle);
           while (position !== -1) {
             const before = text.slice(0, position).trim();
-            if (!/(?:^| )(?:no|not|without)(?: [a-z0-9]+){0,3}$/.test(before)) return true;
+            const negated = /(?:^| )(?:no|not|without)(?: [a-z0-9]+){0,3}$/.test(before) || /(?:^| )non$/.test(before);
+            if (!negated) return true;
             position = text.indexOf(needle, position + 1);
           }
           return false;
