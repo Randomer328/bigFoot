@@ -10,6 +10,9 @@
     greeting: 'Hello! Let’s find the right way forward. I can help with service questions, price ranges and preparing an enquiry.',
     contact: {email: 'enquiries@bigfoot.com.sg', phone: '+6598995999', phoneLabel: '+65 9899 5999', page: 'contact.html'},
     services: [
+      {id: 'haulage', title: 'Haulage', enquiry: 'haulage', keywords: ['haulage', 'haulier', 'hauliers'], page: 'land-transit.html',
+        description: 'Prepare an import, export or local haulage enquiry. Share cargo/container details, collection and delivery arrangements, timing and site requirements. Our team will confirm suitability, availability and the quotation.',
+        range: {min: null, max: null, currency: 'SGD', unit: 'per movement', note: ''}},
       {id: 'land', title: 'Land transport', enquiry: 'transport', keywords: ['land', 'transport', 'truck', 'trucking', 'delivery', 'road', 'refrigerated', 'chilled', 'frozen', 'pickup'], page: 'land-transit.html',
         description: 'Road transport for your cargo. Share collection and delivery locations, cargo type, dimensions or weight, and your preferred date.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per trip', note: ''}},
@@ -32,6 +35,33 @@
     // Department questionnaires are enquiry requirements, not promises of availability.
     // Add future departments here and set the relevant service's enquiry key.
     enquiryFlows: {
+      haulage: {
+        title: 'Haulage enquiry',
+        source: 'BigFoot Haulage Enquiry Form Short supplied by the business; internal staff, quotation and booking fields excluded.',
+        fields: [
+          {id: 'movement', label: 'Movement type', question: 'What haulage service do you need? Our team will confirm the arrangements.', options: [
+            {value: 'import', label: 'Import'}, {value: 'export', label: 'Export'},
+            {value: 'local', label: 'Local transfer'}, {value: 'other', label: 'Other / help me choose'}
+          ]},
+          {id: 'cargo', label: 'Cargo / container details', question: 'What cargo or commodity are you moving? Include the container type/size if applicable, and any DG, reefer, oversized, fragile or other special handling.', placeholder: 'Goods, container size/type, special handling if any'},
+          {id: 'route', label: 'Pickup / delivery / site contacts', question: 'What are the pickup and delivery addresses/postal codes? Include site contacts and any height, weight or vehicle-access restrictions.', placeholder: 'Pickup → delivery, site contacts and access limits'},
+          {id: 'timing', label: 'Pickup / delivery dates and time slots', question: 'When should we collect and deliver? Include the dates, times and any booking or time-slot requirements.', placeholder: 'Pickup date/time; delivery date/time; slots'},
+          {id: 'frequency', label: 'Movement frequency', question: 'Is this a one-off or a regular movement?', options: [
+            {value: 'once', label: 'One-off'}, {value: 'regular', label: 'Regular movements'}, {value: 'unsure', label: 'Not sure yet'}
+          ]},
+          {id: 'temperature', label: 'Reefer / temperature requirements', question: 'What temperature or reefer instructions should our team review? You can say not sure if the setting is still to be confirmed.', when: [
+            {fields: ['cargo'], keywords: ['reefer', 'refrigerated', 'chilled', 'frozen', 'temperature controlled']}
+          ]},
+          {id: 'special', label: 'Special handling details', question: 'Please describe the DG, oversized, fragile or other special handling details and any instructions or cargo documents you want our team to review.', when: [
+            {fields: ['cargo'], keywords: ['dg', 'dangerous goods', 'hazardous', 'oversized', 'oversize', 'fragile', 'special handling required']}
+          ]},
+          {id: 'regular', label: 'Estimated regular frequency', question: 'How often do you expect movements, and approximately how many? Mention any peak days or recurring schedule requirements.', when: [
+            {field: 'frequency', values: ['regular']}
+          ]},
+          {id: 'operations', label: 'Loading / unloading / waiting / remarks', question: 'Who will arrange loading and unloading? Mention the responsible parties, expected waiting time, detention arrangements or any additional instructions. Say none or not sure where appropriate.', placeholder: 'Who loads/unloads; waiting/detention; remarks'},
+          {id: 'contact', label: 'Customer contact / enquiry reference', question: 'Share your company/contact name and an email address or phone number. Add an enquiry date or reference if you use one. You may skip and add these in the email draft.', placeholder: 'Company, name, email or phone; reference if any', optional: true, validate: 'contact'}
+        ]
+      },
       transport: {
         title: 'Transport enquiry',
         source: 'Transport Service questionnaire supplied by the business; no prices or policies supplied.',
@@ -74,6 +104,7 @@
       }
     },
     faqs: [
+      {keywords: ['haulage requirements', 'haulage enquiry', 'detention', 'waiting time'], answer: 'For a haulage enquiry, share the movement type, cargo/container details, pickup and delivery addresses/site contacts, dates/time slots, frequency and loading/unloading responsibility. Add any waiting, detention or special handling requirements. Our team will confirm arrangements and any applicable charges.'},
       {keywords: ['vehicle options', 'vehicles', 'truck sizes'], answer: 'For a transport enquiry, you can request 10 ft, 14 ft or 24 ft trucks, refrigerated or tailgate options, or ask for help choosing. Tell us the cargo and site restrictions; our team must confirm vehicle suitability and availability.'},
       {keywords: ['temperature logs', 'temperature records', 'temperature monitoring'], answer: 'Tell us the required transport temperature and whether you need monitoring, logs, before/after delivery records, or food-safety and cleaning documentation. Our team will confirm what can be provided for the job.'},
       {keywords: ['proof of delivery', 'pod', 'epod', 'delivery order'], answer: 'In your transport enquiry, mention whether you need a Delivery Order, signed Proof of Delivery, digital ePOD, delivery photographs or trip/status reports. Our team will confirm the documentation arrangements.'},

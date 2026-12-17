@@ -73,3 +73,9 @@ Add an entry under `enquiryFlows` in `chatbot-config.js`, then assign its key to
 `when` is an OR list of conditions: `{field: 'type', values: ['container']}` matches a selected value, while `{fields: ['cargo'], keywords: ['forklift']}` checks positive keyword mentions. Fields are evaluated in definition order; conditions should reference earlier fields. The engine supports additional departments without changing its transport logic. Preserve approved service descriptions and price ranges when adding new material; route facts not supplied by a department to the team for confirmation.
 
 The launcher cache version is updated across the main site when the engine/config/UI change together. The latest uploaded homepage, Solutions and Warehousing pages needed their chat includes restored; only those tags were added, preserving all other page content.
+
+## Haulage department enquiry
+
+The business-supplied `BigFoot_Haulage_Enquiry_Form_Short.docx` adds a separate Haulage service using the existing configurable engine. Its short flow collects import/export/local/other movement, cargo and container type/size, addresses/postal codes/site contacts and access limits, dates/time slots, one-off/regular frequency, loading/unloading responsibility, waiting/detention requirements, remarks and optional customer contact/reference details.
+
+Reefer cargo triggers a temperature/instructions question; DG, oversized or fragile cargo triggers a special-handling details question; regular movements trigger an estimated-frequency question. These collect requirements for staff review and do not confirm dangerous-goods capability, availability, prices or a booking. The source's internal assigned-staff, quotation and booking-status fields are excluded from customer intake. Existing review/edit, email draft, contact validation, FAQ interruption and reset behaviour is reused. The document itself is not published.
