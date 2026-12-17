@@ -40,6 +40,8 @@ for old,new in {'about-us.html':'about-us.html','services.html':'solutions.html'
                 'land-transit.html':'land-transit.html','freight-forwarding.html':'freight-forwarding.html',
                 'custom-clearance.html':'custom-clearance.html','warehousing.html':'warehousing.html',
                 'packers-and-movers.html':'packers-and-movers.html','other-expertise.html':'other-expertise.html'}.items():
+    if new in seo_config.get('archived_pages', []):
+        continue
     (public/old).write_text(redirect(main+'/'+new,new),encoding='utf-8')
 
 class Links(HTMLParser):

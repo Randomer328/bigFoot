@@ -86,6 +86,8 @@ def apply_site_seo(site_dir, public_dir, config):
     organization['logo'] = urljoin(site_url, organization['logo'])
     urls = []
     for page in sorted(site_dir.glob('*.html')):
+        if page.name in config.get('archived_pages', []):
+            raise ValueError('Archived page must not be in published sources: ' + page.name)
         if page.name in config.get('redirects', {}):
             page.write_bytes(render_site_redirect(page.name, page.name, config).encode('utf-8'))
             continue

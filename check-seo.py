@@ -68,6 +68,12 @@ def audit():
     pages = {path.resolve(): Page(path) for path in sorted(SITE.glob('*.html'))}
     errors = []
     warnings = []
+    for name in config.get('archived_pages', []):
+        for path in (PUBLIC / name, SITE / name, PUBLIC / 'phase5' / name):
+            if path.exists():
+                errors.append(f'Archived page is still published: {path.relative_to(PUBLIC)}')
+    if (PUBLIC / 'archive').exists():
+        errors.append('Offline archive must not be copied into the published site.')
     expected = set()
     for path, page in pages.items():
         def error(message):

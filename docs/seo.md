@@ -7,24 +7,15 @@ Run `python prepare-publish.py` to generate the published site. The build reads 
 - A sitemap link in the generated main-site page heads.
 - Organization JSON-LD on the homepage, with the published name, logo, contact information, postal address, LinkedIn and Facebook URLs. Contact details come from the existing main-site homepage/contact page; profile URLs come from `socials.html`. No prices, ratings, certifications or registration details are invented.
 
-Existing root, legacy-page and `/phase5/` redirects have absolute canonicals pointing to the corresponding preferred main-site page. Retired service URLs now lead directly to their replacement Solutions section. Other group websites keep their own metadata.
+Existing root, legacy-page and `/phase5/` redirects have absolute canonicals pointing to the corresponding preferred main-site page. The six retired service pages and their legacy aliases are no longer published. Other group websites keep their own metadata.
 
-## Retired service URLs
+## Archived service pages
 
-`seo-config.json` defines six redirects:
+Six obsolete detail pages (`land-transit.html`, `freight-forwarding.html`, `custom-clearance.html`, `warehousing.html`, `packers-and-movers.html` and `other-expertise.html`) are preserved only in `archive/retired-service-pages/`. The snapshots contain their original HTML from commit `91cecb3`, before the temporary redirect conversion. They are not included in the public build.
 
-| Old page | Destination |
-| --- | --- |
-| `land-transit.html` | `solutions.html#transportation` |
-| `freight-forwarding.html` | `solutions.html#3pl` |
-| `custom-clearance.html` | `solutions.html#3pl` |
-| `warehousing.html` | `solutions.html#warehousing` |
-| `packers-and-movers.html` | `solutions.html#supply-chain` |
-| `other-expertise.html` | `solutions.html#supply-chain` |
+`seo-config.json` lists their names under `archived_pages`. The build rejects archived names in the main-site source directory and skips their root aliases. With the source pages removed, their `/phase5/` aliases are also not generated. The audit checks all three URL locations remain absent. These old URLs have no redirect and return the host's normal not-found response.
 
-The source files are small redirect pages, so source previews also work. The build regenerates them from the configuration, excludes them from the sitemap (15 active main-site URLs remain), and sends their root and `/phase5/` aliases directly to the same sections. Their canonical URL is the absolute Solutions page URL without a fragment. Obsolete incoming anchors such as `#service-detail` do not override the replacement section. Existing hash navigation on unrelated legacy redirects is retained.
-
-GitHub Pages serves static files, so these are instant meta-refresh redirects with `location.replace` and a visible fallback link, rather than HTTP 301 response rules. [Google documents zero-second meta refresh as a permanent redirect signal](https://developers.google.com/search/docs/crawling-indexing/301-redirects). The chatbot's seven service links point directly to the appropriate Solutions sections, and loader versions are refreshed so cached pages can obtain the updated configuration.
+The sitemap contains 15 active main-site URLs. All seven chatbot service links continue to point directly to the relevant `solutions.html` sections. The current Solutions page content remains unchanged.
 
 ## Editing
 

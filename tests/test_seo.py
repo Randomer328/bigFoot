@@ -102,6 +102,16 @@ class SeoTests(unittest.TestCase):
             seo.apply_site_seo(site, public, config)
             self.assertEqual((site / 'old.html').read_text(), result)
 
+    def test_archived_pages_cannot_be_accidentally_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)
+            site = public / 'BigFootGroup'
+            site.mkdir()
+            (site / 'old.html').write_text('<html><head></head><body>Archive only.</body></html>', encoding='utf-8')
+            config = {'site_url': SITE, 'organization': {'logo': 'assets/logo.png'}, 'archived_pages': ['old.html']}
+            with self.assertRaisesRegex(ValueError, 'Archived page must not be in published sources: old.html'):
+                seo.apply_site_seo(site, public, config)
+
 
 if __name__ == '__main__':
     unittest.main()
