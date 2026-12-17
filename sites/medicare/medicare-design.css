@@ -174,3 +174,4 @@ body.medicare{--red:#c4262e;--red-dark:#a01c24;--orange:#ee6418;--heading-blue:#
 /* service-tab photos are portrait: show them whole */
 .panel>img{object-fit:contain;background:#f4f5f7}
 .panel-body .notice{color:#587083;margin-top:14px}
+.medicare .section.contact-section{border-top:0}
