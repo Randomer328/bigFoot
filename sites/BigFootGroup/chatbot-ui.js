@@ -22,6 +22,7 @@
     const body = panel.querySelector('.bf-chat-body');
     const actions = panel.querySelector('.bf-chat-actions');
     const input = panel.querySelector('input');
+    let latestAnswer;
     const icons = {
       price: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',
       request: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>',
@@ -39,7 +40,11 @@
       span.innerHTML = `<svg viewBox="0 0 24 24">${icons[name] || icons.arrow}</svg>`;
       return span;
     }
-    function scrollToLatest() {body.scrollTop = body.scrollHeight;}
+    function scrollToLatest() {
+      if (!latestAnswer || panel.hidden) return;
+      // Long service menus start at their question instead of hiding the first options.
+      body.scrollTop += latestAnswer.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+    }
     function bubble(text, who) {
       const message = document.createElement('div');
       message.className = 'bf-chat-message bf-chat-' + who;
@@ -55,8 +60,8 @@
         const welcome = document.createElement('div'); welcome.className = 'bf-chat-welcome';
         const title = document.createElement('h3'); title.textContent = 'How can we help?';
         const text = document.createElement('p'); text.textContent = answer.text;
-        welcome.append(title, text); log.append(welcome);
-      } else if (!answer.priceCard) bubble(answer.text, 'bot');
+        welcome.append(title, text); log.append(welcome); latestAnswer = welcome;
+      } else if (!answer.priceCard) latestAnswer = bubble(answer.text, 'bot');
       if (answer.priceCard) {
         const card = document.createElement('div'); card.className = 'bf-chat-price';
         const add = (tag, className, text) => {const el = document.createElement(tag); el.className = className; el.textContent = text; card.append(el);};
@@ -69,10 +74,11 @@
         add('p', 'bf-chat-price-unit', answer.priceCard.unit);
         if (answer.priceCard.note) add('p', 'bf-chat-price-note', answer.priceCard.note);
         add('p', 'bf-chat-price-note', 'Our team will confirm the final quotation for your requirements.');
-        log.append(card);
+        log.append(card); latestAnswer = card;
       }
       if (answer.summary) {
         const message = bubble(answer.summary, 'summary');
+        latestAnswer = message;
         const copy = document.createElement('button');
         copy.type = 'button'; copy.className = 'bf-chat-copy'; copy.textContent = 'Copy summary';
         copy.addEventListener('click', async () => {
@@ -107,7 +113,7 @@
         button.addEventListener('click', () => send(item.value, item.label));
         actions.append(button);
       }
-      input.placeholder = answer.summary ? 'Ask another question…' : 'Type here…';
+      input.placeholder = answer.placeholder || (answer.summary ? 'Ask another question…' : 'Type here…');
       scrollToLatest();
     }
     function send(value, label = value) {

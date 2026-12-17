@@ -49,3 +49,27 @@ python prepare-publish.py
 ```
 
 The existing publish script copies these files with the rest of the main site. The work is local until published through the normal deployment workflow.
+
+## Transport department enquiry
+
+The user-supplied Transport Service questionnaire supplies enquiry requirements, not approved prices, capacity limits, payment policies or availability promises. Land transport now uses its short departmental flow:
+
+1. Transport type: general cargo, container import/export, refrigerated, chilled/frozen delivery, warehouse transfer, retail delivery, pickup, manpower support or help choosing.
+2. Cargo, quantity/weight/dimensions and special handling needs.
+3. Collection/delivery locations, stops and access restrictions.
+4. Start date and preferred times or appointment slots.
+5. Frequency: one-time/ad hoc, daily, weekly, monthly or not sure.
+6. Relevant follow-ups, then contact details. A visitor may skip contact details and add them in the email draft.
+7. Review, edit, copy or open an email draft. Nothing is sent automatically.
+
+Refrigerated/chilled/frozen answers trigger temperature, monitoring and records questions. Container work triggers import/export, container and stuffing requirements. Handling, manpower or access needs trigger vehicle/handling questions. Recurring work triggers trips, delivery points, duration and any relevant contract/billing requirements. Simple negations such as “no forklift” do not trigger those questions. This remains a deterministic keyword/choice system; it does not understand every phrasing as an LLM would.
+
+Editing an answer re-evaluates the relevant questions, removes inactive fields from the final enquiry and asks newly necessary questions. FAQs can interrupt a question without losing the answer position; human handoff retains the email/phone/contact links. Reset clears the conversation and collected answers. Other departments retain their existing enquiries until their own source material is supplied.
+
+## Adding future department material
+
+Add an entry under `enquiryFlows` in `chatbot-config.js`, then assign its key to the appropriate service's `enquiry` property. Each field uses a unique `id`, human-readable `label` and `question`. Optional properties are `placeholder`, `options` (value/label pairs), `optional`, `validate: 'contact'` and `when`.
+
+`when` is an OR list of conditions: `{field: 'type', values: ['container']}` matches a selected value, while `{fields: ['cargo'], keywords: ['forklift']}` checks positive keyword mentions. Fields are evaluated in definition order; conditions should reference earlier fields. The engine supports additional departments without changing its transport logic. Preserve approved service descriptions and price ranges when adding new material; route facts not supplied by a department to the team for confirmation.
+
+The launcher cache version is updated across the main site when the engine/config/UI change together. The latest uploaded homepage, Solutions and Warehousing pages needed their chat includes restored; only those tags were added, preserving all other page content.

@@ -1,6 +1,7 @@
 /* Only this small launcher runs on page load. The conversation loads on demand. */
 (() => {
   const base = new URL('.', document.currentScript.src);
+  const version = 'transport-20261217';
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'bf-chat-launch';
@@ -13,7 +14,8 @@
     if (ready()) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL(file, base).href;
+      const url = new URL(file, base); url.searchParams.set('v', version);
+      script.src = url.href;
       script.onload = () => ready() ? resolve() : reject(new Error('Chat unavailable'));
       script.onerror = () => {script.remove(); reject(new Error('Chat unavailable'));};
       document.head.append(script);

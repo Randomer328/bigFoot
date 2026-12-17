@@ -10,7 +10,7 @@
     greeting: 'Hello! Let’s find the right way forward. I can help with service questions, price ranges and preparing an enquiry.',
     contact: {email: 'enquiries@bigfoot.com.sg', phone: '+6598995999', phoneLabel: '+65 9899 5999', page: 'contact.html'},
     services: [
-      {id: 'land', title: 'Land transport', keywords: ['land', 'transport', 'truck', 'trucking', 'delivery', 'road'], page: 'land-transit.html',
+      {id: 'land', title: 'Land transport', enquiry: 'transport', keywords: ['land', 'transport', 'truck', 'trucking', 'delivery', 'road', 'refrigerated', 'chilled', 'frozen', 'pickup'], page: 'land-transit.html',
         description: 'Road transport for your cargo. Share collection and delivery locations, cargo type, dimensions or weight, and your preferred date.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per trip', note: ''}},
       {id: 'freight', title: 'Freight forwarding', keywords: ['freight', 'shipping', 'sea', 'air', 'import', 'export'], page: 'freight-forwarding.html',
@@ -19,7 +19,7 @@
       {id: 'customs', title: 'Customs clearance', keywords: ['customs', 'clearance', 'permit'], page: 'custom-clearance.html',
         description: 'Help coordinating cargo clearance requirements. The team can confirm the documents needed for your specific shipment.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per shipment', note: ''}},
-      {id: 'storage', title: 'Warehousing', keywords: ['warehouse', 'warehousing', 'storage', 'cold', 'pallet'], page: 'warehousing.html',
+      {id: 'storage', title: 'Warehousing', keywords: ['warehouse', 'warehousing', 'storage', 'cold storage', 'pallet'], page: 'warehousing.html',
         description: 'Warehousing and storage enquiries. Tell us your goods, volume, required temperature and storage duration so the team can advise.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per pallet / month', note: ''}},
       {id: 'moving', title: 'Packing & moving', keywords: ['packing', 'packers', 'moving', 'movers', 'relocation'], page: 'packers-and-movers.html',
@@ -29,7 +29,55 @@
         description: 'For unusual loads and specialist requirements, share cargo dimensions, weight and handling needs for the team to review.',
         range: {min: null, max: null, currency: 'SGD', unit: 'per project', note: ''}}
     ],
+    // Department questionnaires are enquiry requirements, not promises of availability.
+    // Add future departments here and set the relevant service's enquiry key.
+    enquiryFlows: {
+      transport: {
+        title: 'Transport enquiry',
+        source: 'Transport Service questionnaire supplied by the business; no prices or policies supplied.',
+        fields: [
+          {id: 'type', label: 'Transport service', question: 'What type of transport do you need? Our team will confirm suitability and availability.', options: [
+            {value: 'general', label: 'General cargo delivery'},
+            {value: 'container', label: 'Container transport (import/export)'},
+            {value: 'refrigerated', label: 'Cold-chain / refrigerated transport'},
+            {value: 'chilled', label: 'Chilled / frozen goods delivery'},
+            {value: 'transfer', label: 'Warehouse-to-warehouse transfer'},
+            {value: 'retail', label: 'Retail store delivery'},
+            {value: 'pickup', label: 'Collection / pickup'},
+            {value: 'manpower', label: 'Manpower and transport support'},
+            {value: 'other', label: 'Other / help me choose'}
+          ]},
+          {id: 'cargo', label: 'Cargo and requirements', question: 'What goods are you moving? Include quantity, weight or dimensions if known, and any special handling needs.', placeholder: 'E.g. 12 cartons, 100 kg; fragile items'},
+          {id: 'route', label: 'Pickup / delivery locations', question: 'Where should we collect and deliver? Include multiple stops or any site access restrictions.', placeholder: 'Pickup → delivery, stops or access restrictions'},
+          {id: 'timing', label: 'Start date / preferred times', question: 'When do you need transport? Include preferred pickup/delivery times or appointment slots, if known.', placeholder: 'E.g. next Tuesday at 10am, or not sure yet'},
+          {id: 'frequency', label: 'Frequency', question: 'How often do you need this service?', options: [
+            {value: 'once', label: 'One-time / ad hoc'}, {value: 'daily', label: 'Daily'}, {value: 'weekly', label: 'Weekly'},
+            {value: 'monthly', label: 'Monthly'}, {value: 'unsure', label: 'Not sure yet'}
+          ]},
+          {id: 'temperature', label: 'Temperature and records', question: 'What temperature is required (°C, chilled or frozen)? Do you need monitoring, temperature logs or specific food-safety/cleaning records? Say not sure if needed.', when: [
+            {field: 'type', values: ['refrigerated', 'chilled']},
+            {fields: ['cargo'], keywords: ['frozen', 'chilled', 'refrigerated', 'cold chain', 'temperature controlled']}
+          ]},
+          {id: 'container', label: 'Container requirements', question: 'Is this an import or export, and what container type/size is involved? Mention any stuffing or unstuffing support needed.', when: [
+            {field: 'type', values: ['container']}, {fields: ['cargo'], keywords: ['container', 'containers']}
+          ]},
+          {id: 'handling', label: 'Vehicle / handling / access needs', question: 'What vehicle, handling or access support is needed? You can request 10 ft, 14 ft, 24 ft, refrigerated or tailgate options, forklift handling, extra manpower or help choosing. Our team will confirm the fit.', when: [
+            {field: 'type', values: ['manpower']},
+            {fields: ['cargo', 'route', 'container'], keywords: ['pallet', 'pallets', 'fragile', 'heavy', 'tailgate', 'forklift', 'labour', 'manpower', 'loading', 'unloading', 'stairs', 'height restriction', 'access restrictions']}
+          ]},
+          {id: 'volume', label: 'Recurring work / contract requirements', question: 'How many trips and delivery points do you expect, and for how long? Mention dedicated vehicles, peak periods, trial runs, SLA, PO or billing preferences only if relevant.', when: [
+            {field: 'frequency', values: ['daily', 'weekly', 'monthly']},
+            {fields: ['timing'], keywords: ['ongoing', 'contract', 'daily', 'weekly', 'monthly']}
+          ]},
+          {id: 'contact', label: 'Contact details', question: 'Who should our team contact? Share your name, company and an email address or phone number. You can also skip and add these in your email draft.', placeholder: 'Name, company, email or phone', optional: true, validate: 'contact'}
+        ]
+      }
+    },
     faqs: [
+      {keywords: ['vehicle options', 'vehicles', 'truck sizes'], answer: 'For a transport enquiry, you can request 10 ft, 14 ft or 24 ft trucks, refrigerated or tailgate options, or ask for help choosing. Tell us the cargo and site restrictions; our team must confirm vehicle suitability and availability.'},
+      {keywords: ['temperature logs', 'temperature records', 'temperature monitoring'], answer: 'Tell us the required transport temperature and whether you need monitoring, logs, before/after delivery records, or food-safety and cleaning documentation. Our team will confirm what can be provided for the job.'},
+      {keywords: ['proof of delivery', 'pod', 'epod', 'delivery order'], answer: 'In your transport enquiry, mention whether you need a Delivery Order, signed Proof of Delivery, digital ePOD, delivery photographs or trip/status reports. Our team will confirm the documentation arrangements.'},
+      {keywords: ['billing', 'invoice', 'purchase order', 'pricing arrangement'], answer: 'Transport pricing preferences can be discussed per trip, delivery point, vehicle, hour, day, monthly contract or dedicated vehicle contract. Share any PO, invoice portal or billing-frequency requirements. Rates, payment terms and extra charges must be confirmed by the team.'},
       {keywords: ['documents', 'document', 'paperwork'], answer: 'For a quotation, share your cargo type, quantity, weight or dimensions, origin, destination and timing. Shipment documents depend on the service and route; our team will confirm the requirements.'},
       {keywords: ['gst', 'tax', 'surcharge', 'surcharges', 'included', 'exclusions'], answer: 'Taxes, handling charges and other inclusions must be confirmed in your written quotation. Check the note attached to any published price range and ask our team for the full breakdown.'},
       {keywords: ['hours', 'weekend', 'weekends', 'urgent', 'emergency', 'availability'], answer: 'Please contact our team to confirm operating hours, availability and urgent requests. This assistant cannot check live schedules or confirm a booking.'},
