@@ -1,0 +1,392 @@
+[
+  {
+    "original": "assets/sustainability-road.png",
+    "replacement": "assets/sustainability-road-lossless.webp",
+    "original_bytes": 3280313,
+    "replacement_bytes": 2300966,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "509c97ca9b977792723173317d470e8116769967351ccecee8fe17027722e8e8",
+    "replacement_sha256": "085b012e0eda0266571b9b325fbe6d247053cfff5127cf23b9a553797f648bec"
+  },
+  {
+    "original": "assets/esbn-silver-award-2026.png",
+    "replacement": "assets/esbn-silver-award-2026-lossless.webp",
+    "original_bytes": 1443617,
+    "replacement_bytes": 735884,
+    "dimensions": [
+      1178,
+      1335
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c98129fd4245338210948366e2ed3cef233ecb96caf04042c44e9cf0b748ea66",
+    "replacement_sha256": "18764f52354c7cb89c2720bfbbfae720bb114eab4d02bafe87a43b9ba626fe4c"
+  },
+  {
+    "original": "truck-banner.png",
+    "replacement": "truck-banner-lossless.webp",
+    "original_bytes": 545538,
+    "replacement_bytes": 297306,
+    "dimensions": [
+      1920,
+      325
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "66f8eb7f20cb74e1064e89060bbc71cbea990cc5483e7990d1d5eb350ae86bb0",
+    "replacement_sha256": "558201af3a4c4998452167d5abd16962e4d8537d19e48b97472548202b50cc66"
+  },
+  {
+    "original": "assets/images/2025/12/5.png",
+    "replacement": "assets/air-sea-freight-container-port-lossless.webp",
+    "original_bytes": 457187,
+    "replacement_bytes": 305812,
+    "dimensions": [
+      778,
+      437
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "2633f47ec117a3c39d6a0e6ae6456321ad5c73a006f45451a4a19a6ce182a7ec",
+    "replacement_sha256": "7109fa7df4cd002c1b85143732657cc6be9fe2016fd4a7e03cbc175b2119d742"
+  },
+  {
+    "original": "assets/images/bigfoot-logo-color.png",
+    "replacement": "assets/images/bigfoot-logo-color-lossless.webp",
+    "original_bytes": 100691,
+    "replacement_bytes": 17298,
+    "dimensions": [
+      1791,
+      1193
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "31b10b94c43147422a48edb5abbc9ecd42d510a390b417e744866b29d24ec388",
+    "replacement_sha256": "5135287e6d05d840becec4c94ea1ca15af00d180f2ad2a80db80283f3638f894"
+  },
+  {
+    "original": "assets/deck-brands/changi-general-hospital.png",
+    "replacement": "assets/deck-brands/changi-general-hospital-lossless.webp",
+    "original_bytes": 108418,
+    "replacement_bytes": 61900,
+    "dimensions": [
+      765,
+      265
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "26dc9eff82ccbaebc0fabb22fb16696b7a5ebd744b9d30e221ed290f21c16bd3",
+    "replacement_sha256": "cbed34e7a3e4b0843ab007778b192e606ef2425884024c1126bfc3427d16296c"
+  },
+  {
+    "original": "assets/deck-brands/ng-teng-fong-hospital.png",
+    "replacement": "assets/deck-brands/ng-teng-fong-hospital-lossless.webp",
+    "original_bytes": 132001,
+    "replacement_bytes": 104392,
+    "dimensions": [
+      748,
+      234
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "a1998b6c5378e755f24fa1ef76fa621860793c1e7e6c6bd012e84e62f34ab742",
+    "replacement_sha256": "e1d3cf88bf302802e6d5e3344cf385155165784f66ecc51590945e4db76652ea"
+  },
+  {
+    "original": "assets/deck-brands/imh.png",
+    "replacement": "assets/deck-brands/imh-lossless.webp",
+    "original_bytes": 39456,
+    "replacement_bytes": 12316,
+    "dimensions": [
+      704,
+      318
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "a0ecf3bc5d91cf9ccd34f9e3504d26232226f5ae99eb89a8252af4319acf4941",
+    "replacement_sha256": "d7ad87cece38a72495ded86e485406b9387e7e4a0a8f5018375953643e4ab902"
+  },
+  {
+    "original": "assets/deck-brands/cheers.png",
+    "replacement": "assets/deck-brands/cheers-lossless.webp",
+    "original_bytes": 109603,
+    "replacement_bytes": 84004,
+    "dimensions": [
+      473,
+      260
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "8c1bae021e29bcef637765134fa42099838953b63576128634a1e290c95d1785",
+    "replacement_sha256": "3d98254f877f1e591304a7fcc661137e5bed05a336c0df5e49f969836a4b155e"
+  },
+  {
+    "original": "assets/deck-brands/prime-supermarket.png",
+    "replacement": "assets/deck-brands/prime-supermarket-lossless.webp",
+    "original_bytes": 86832,
+    "replacement_bytes": 68008,
+    "dimensions": [
+      256,
+      297
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "fadfb233333ea9a46d1c548d2e74c3e5eab3e1cc3ee4e4135abe22b237bd0cf0",
+    "replacement_sha256": "aa4bbb850b62c0e4eece9219e260db8d6e29d50410acf1d7380ddcacb6993e73"
+  },
+  {
+    "original": "assets/deck-brands/sats.png",
+    "replacement": "assets/deck-brands/sats-lossless.webp",
+    "original_bytes": 27604,
+    "replacement_bytes": 9070,
+    "dimensions": [
+      694,
+      264
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "64c7e19e7e93d2e973f9a32bbc9f0ba2019440328f9a36a7ccb24c195d07388c",
+    "replacement_sha256": "646282b40446931513c5e73cd39b9a65d9dd08c25cbeee69548d705cd785ddfd"
+  },
+  {
+    "original": "assets/deck-brands/giant.png",
+    "replacement": "assets/deck-brands/giant-lossless.webp",
+    "original_bytes": 25701,
+    "replacement_bytes": 7266,
+    "dimensions": [
+      601,
+      386
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c42da8ffda079524c7eb6e094fda50c1d915896827efb1c59238ec4e42746bda",
+    "replacement_sha256": "876660e3613fd01adb9b20934c4d66fad5a1bd2d7c15a22f180fc9c63b231f8d"
+  },
+  {
+    "original": "assets/deck-brands/psa.png",
+    "replacement": "assets/deck-brands/psa-lossless.webp",
+    "original_bytes": 65831,
+    "replacement_bytes": 50742,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c13539cd40c5681748a43b9327bac0b982ebf44dd8eca8fe633597c51d24d873",
+    "replacement_sha256": "f885d417d23ab8770af9cf7d614ecda4e796a4cd8cd705fd15c803867b112498"
+  },
+  {
+    "original": "assets/deck-brands/greenlab.png",
+    "replacement": "assets/deck-brands/greenlab-lossless.webp",
+    "original_bytes": 34070,
+    "replacement_bytes": 20014,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "f972abf4241f4c386df4bd4f2c2349d9bbe6f0f0f21c336f66af68404a6acdd9",
+    "replacement_sha256": "f67a76fd68fcf56f7377a8420a110f06a5a6cacbcca3cbc7d86703e8012211a4"
+  },
+  {
+    "original": "assets/deck-brands/cold-storage.png",
+    "replacement": "assets/deck-brands/cold-storage-lossless.webp",
+    "original_bytes": 24084,
+    "replacement_bytes": 11008,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "a9e712608d6ebf10e2e6f269ca1a064fd705a619b967cf3a3cc274d25f3253d0",
+    "replacement_sha256": "d0b19513c485975e0bf5e27af059b3752c4926a311729009b04658f6c1d6cb68"
+  },
+  {
+    "original": "assets/deck-brands/tan-tock-seng-hospital.png",
+    "replacement": "assets/deck-brands/tan-tock-seng-hospital-lossless.webp",
+    "original_bytes": 64464,
+    "replacement_bytes": 52746,
+    "dimensions": [
+      257,
+      306
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "d81961ae10b9caf5a49669b2959b82f2df5b172cf68acf847bad26fdf95301e2",
+    "replacement_sha256": "fc99db1407419ebccc6c0d873a86402cbfe94aa61e2dbb5adf5e2bbc3f83e17f"
+  },
+  {
+    "original": "assets/deck-brands/woodlands-hospital.png",
+    "replacement": "assets/deck-brands/woodlands-hospital-lossless.webp",
+    "original_bytes": 61680,
+    "replacement_bytes": 51062,
+    "dimensions": [
+      228,
+      300
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "4fd449f08be2b58693986139e10a475c80734ac6e232ca2335509a97ccc45d51",
+    "replacement_sha256": "d0e70d6a272f9c4bfd726e139dfe02dbab8bb27e2064b17cc42b9bc33587f613"
+  },
+  {
+    "original": "assets/deck-brands/dksh.png",
+    "replacement": "assets/deck-brands/dksh-lossless.webp",
+    "original_bytes": 28049,
+    "replacement_bytes": 19694,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "93566baccabf4cffef164b84f6a6303c1daafda310336ec0c1ad648a5b86c272",
+    "replacement_sha256": "6269e99818525a8caa6a9e5a6fe53ccb5bb551bc75d3caa73d715981ad83060c"
+  },
+  {
+    "original": "assets/deck-brands/dfi-retail-group.png",
+    "replacement": "assets/deck-brands/dfi-retail-group-lossless.webp",
+    "original_bytes": 19865,
+    "replacement_bytes": 12684,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "af129ff34163f8bc23f29adb8da19f8c1e2694fa7c695cee01bf66db71c13ede",
+    "replacement_sha256": "042fc012b9a88f6cba1a12b8928c59074cb90f1f7ac7b071d80197f4a64c9f8a"
+  },
+  {
+    "original": "assets/deck-brands/lim-siang-huat.png",
+    "replacement": "assets/deck-brands/lim-siang-huat-lossless.webp",
+    "original_bytes": 10554,
+    "replacement_bytes": 3494,
+    "dimensions": [
+      196,
+      68
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c1544459a17f675b3f83e04af4e64f472bb1b0b1b3560f164963dde68ecd727b",
+    "replacement_sha256": "a1d07ce3228c8128c251de7f110aa43d585a0938e1d47a2b4f9bd001aa6a764d"
+  },
+  {
+    "original": "assets/deck-brands/fairprice.png",
+    "replacement": "assets/deck-brands/fairprice-lossless.webp",
+    "original_bytes": 29589,
+    "replacement_bytes": 22898,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "965d64aa60409e7ca7e29558252e7b414e82ede319bba9b980dedfa7f9d5bb6d",
+    "replacement_sha256": "621053ff217b34dbe95953ea9df35d4cea41b4e180ab52f69da3c98cbda5c2f4"
+  },
+  {
+    "original": "assets/deck-brands/orange-m-brand.png",
+    "replacement": "assets/deck-brands/orange-m-brand-lossless.webp",
+    "original_bytes": 16918,
+    "replacement_bytes": 12408,
+    "dimensions": [
+      440,
+      180
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "5cf836435ecd4c77bf7d4872ee0233cc837534992c75f3023d6b28fba3f1b748",
+    "replacement_sha256": "d1f7ab96f8ca27ea549147d4901851365a795fb55665e42f410a63253e70b1de"
+  },
+  {
+    "original": "assets/images/2025/12/2.jpg",
+    "replacement": "assets/container-truck-road-transport.jpg",
+    "original_bytes": 115704,
+    "replacement_bytes": 115704,
+    "dimensions": [
+      1254,
+      836
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "1c377e4d8a5e11f937420415ceeb7e71cf5d74d63b53e65bea6cdede1644c2fd",
+    "replacement_sha256": "1c377e4d8a5e11f937420415ceeb7e71cf5d74d63b53e65bea6cdede1644c2fd"
+  },
+  {
+    "original": "assets/images/2026/03/1.jpg",
+    "replacement": "assets/credentials/bizsafe-star.jpg",
+    "original_bytes": 69799,
+    "replacement_bytes": 69799,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c34e9d6f62c90b8594d5c904cf05834bd506fc3115d6875b5197b25c16309b2e",
+    "replacement_sha256": "c34e9d6f62c90b8594d5c904cf05834bd506fc3115d6875b5197b25c16309b2e"
+  },
+  {
+    "original": "assets/images/2026/03/2.jpg",
+    "replacement": "assets/credentials/singapore-indian-chamber-commerce-industry.jpg",
+    "original_bytes": 75127,
+    "replacement_bytes": 75127,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "162fe2312dfbc9c3cb9b3781f2f76f049442385df39e4e9b92051c2cc687c131",
+    "replacement_sha256": "162fe2312dfbc9c3cb9b3781f2f76f049442385df39e4e9b92051c2cc687c131"
+  },
+  {
+    "original": "assets/images/2026/03/4.jpg",
+    "replacement": "assets/credentials/iso-45001-2018.jpg",
+    "original_bytes": 87140,
+    "replacement_bytes": 87140,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "abb206cd609a7a48086e34f31654e07d0f49f298a0651df2de56ecaad3ed813c",
+    "replacement_sha256": "abb206cd609a7a48086e34f31654e07d0f49f298a0651df2de56ecaad3ed813c"
+  },
+  {
+    "original": "assets/images/2026/03/5.jpg",
+    "replacement": "assets/credentials/progressive-wage-mark-plus.jpg",
+    "original_bytes": 69916,
+    "replacement_bytes": 69916,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "c9029208649b4b8eeec149fd48de2ca131989febb1cea727d94aa5b711429445",
+    "replacement_sha256": "c9029208649b4b8eeec149fd48de2ca131989febb1cea727d94aa5b711429445"
+  },
+  {
+    "original": "assets/images/2026/03/6.jpg",
+    "replacement": "assets/credentials/singapore-business-federation.jpg",
+    "original_bytes": 66737,
+    "replacement_bytes": 66737,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "d7939acd16d4548a57efaae349762b8f27e6d8ec0e9dece73ef4755a80cff34f",
+    "replacement_sha256": "d7939acd16d4548a57efaae349762b8f27e6d8ec0e9dece73ef4755a80cff34f"
+  },
+  {
+    "original": "assets/images/2026/03/7.jpg",
+    "replacement": "assets/credentials/singapore-logistics-association.jpg",
+    "original_bytes": 66080,
+    "replacement_bytes": 66080,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "868cd7480d251cbf46a343722ae58fdf87c0e3a2c623d8bb0461293b0f78cb18",
+    "replacement_sha256": "868cd7480d251cbf46a343722ae58fdf87c0e3a2c623d8bb0461293b0f78cb18"
+  },
+  {
+    "original": "assets/images/2026/03/8.jpg",
+    "replacement": "assets/credentials/singapore-transport-association.jpg",
+    "original_bytes": 39888,
+    "replacement_bytes": 39888,
+    "dimensions": [
+      720,
+      276
+    ],
+    "decoded_rgba_identical": true,
+    "original_sha256": "f7ae201206349ac0edb9aa03f284767f3a810c893031a230f0ca6652ebdcfe47",
+    "replacement_sha256": "f7ae201206349ac0edb9aa03f284767f3a810c893031a230f0ca6652ebdcfe47"
+  }
+]

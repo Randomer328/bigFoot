@@ -9,7 +9,7 @@
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-labelledby', 'bf-chat-title');
     // Static markup only. User text, answers and editable config use textContent.
-    panel.innerHTML = `<div class="bf-chat-head"><div class="bf-chat-brand"><span class="bf-chat-logo"><img src="assets/images/bigfoot-logo-color.png" alt="Bigfoot" width="62" height="40"></span><div><span class="bf-chat-eyebrow">A LITTLE HELP, EVERY STEP</span><h2 id="bf-chat-title"></h2><p>Let’s get you moving.</p></div></div><button type="button" class="bf-chat-close" aria-label="Close assistant">×</button></div>
+    panel.innerHTML = `<div class="bf-chat-head"><div class="bf-chat-brand"><span class="bf-chat-logo"><img src="assets/images/bigfoot-logo-color-lossless.webp" alt="Bigfoot" width="62" height="40"></span><div><span class="bf-chat-eyebrow">A LITTLE HELP, EVERY STEP</span><h2 id="bf-chat-title"></h2><p>Let’s get you moving.</p></div></div><button type="button" class="bf-chat-close" aria-label="Close assistant">×</button></div>
       <div class="bf-chat-body">
       <div class="bf-chat-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text"></div>
       <div class="bf-chat-actions" aria-label="Suggested replies"></div>

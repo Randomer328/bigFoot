@@ -28,7 +28,18 @@ Verify the generator and existing functionality:
 python -m unittest discover -s tests -p "test_*.py"
 node --test tests/*.test.cjs
 python prepare-publish.py
+python check-seo.py
 ```
+
+## Images, visible guidance and links
+
+The main-site HTML includes intrinsic image dimensions and explicit loading attributes. Header logos and hero images load eagerly; the homepage hero has high fetch priority. Other images load lazily and decode asynchronously. Decorative images and repeated marquee logos retain empty alt text. Meaningful descriptions are kept, with specific improvements for the container-truck photograph and freight illustration.
+
+`docs/image-optimisation.json` records the original and replacement paths for 22 lossless WebP assets and eight descriptive copies of numbered JPEG assets. The WebP files retain the original dimensions and decoded RGBA values, including transparency. The numbered JPEG copies retain the exact source bytes. Original files remain available for older links and other developers' work. Existing WebP assets, including the previously approved homepage banner, are unchanged. JPEG photos and the MyCareersFuture logo retain their original encoding where conversion increased size or affected colour handling.
+
+Transport and warehousing guides use the supplied department questionnaires. Freight forwarding, customs clearance, packing/moving and specialist logistics guides use the existing service descriptions; they do not introduce rates, guaranteed timings, insurance cover or booking promises. Shipping and engineering already have detailed guidance. Contextual links connect the relevant freight, clearance, road-transport and storage stages. Update these visible sections when further approved department information arrives. Native FAQ disclosure controls work without JavaScript; no FAQ rich-result eligibility is claimed.
+
+After building, `python check-seo.py` checks all main-site titles, descriptions, H1s, canonicals, sitemap entries, image attributes, local links and destination anchors. It exits nonzero on errors. This is a technical audit of the generated files, not evidence that Google has indexed them.
 
 ## After publishing
 
