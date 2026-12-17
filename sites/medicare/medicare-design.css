@@ -170,3 +170,7 @@ body.medicare{--red:#c4262e;--red-dark:#a01c24;--orange:#ee6418;--heading-blue:#
 /* One red for every section label, and a neutral mobile menu ring. */
 .medicare .section .eyebrow.eyebrow,.medicare #about .eyebrow,.medicare #care .eyebrow{color:var(--red)}
 .medicare .menu{border-color:var(--line)}
+
+/* service-tab photos are portrait: show them whole */
+.panel>img{object-fit:contain;background:#f4f5f7}
+.panel-body .notice{color:#587083;margin-top:14px}
