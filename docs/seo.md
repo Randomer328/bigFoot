@@ -7,7 +7,24 @@ Run `python prepare-publish.py` to generate the published site. The build reads 
 - A sitemap link in the generated main-site page heads.
 - Organization JSON-LD on the homepage, with the published name, logo, contact information, postal address, LinkedIn and Facebook URLs. Contact details come from the existing main-site homepage/contact page; profile URLs come from `socials.html`. No prices, ratings, certifications or registration details are invented.
 
-Existing root, legacy-page and `/phase5/` redirects retain their navigation targets and have absolute canonicals pointing to the corresponding preferred main-site page. Other group websites keep their own metadata.
+Existing root, legacy-page and `/phase5/` redirects have absolute canonicals pointing to the corresponding preferred main-site page. Retired service URLs now lead directly to their replacement Solutions section. Other group websites keep their own metadata.
+
+## Retired service URLs
+
+`seo-config.json` defines six redirects:
+
+| Old page | Destination |
+| --- | --- |
+| `land-transit.html` | `solutions.html#transportation` |
+| `freight-forwarding.html` | `solutions.html#3pl` |
+| `custom-clearance.html` | `solutions.html#3pl` |
+| `warehousing.html` | `solutions.html#warehousing` |
+| `packers-and-movers.html` | `solutions.html#supply-chain` |
+| `other-expertise.html` | `solutions.html#supply-chain` |
+
+The source files are small redirect pages, so source previews also work. The build regenerates them from the configuration, excludes them from the sitemap (15 active main-site URLs remain), and sends their root and `/phase5/` aliases directly to the same sections. Their canonical URL is the absolute Solutions page URL without a fragment. Obsolete incoming anchors such as `#service-detail` do not override the replacement section. Existing hash navigation on unrelated legacy redirects is retained.
+
+GitHub Pages serves static files, so these are instant meta-refresh redirects with `location.replace` and a visible fallback link, rather than HTTP 301 response rules. [Google documents zero-second meta refresh as a permanent redirect signal](https://developers.google.com/search/docs/crawling-indexing/301-redirects). The chatbot's seven service links point directly to the appropriate Solutions sections, and loader versions are refreshed so cached pages can obtain the updated configuration.
 
 ## Editing
 

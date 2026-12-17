@@ -3,9 +3,8 @@ from pathlib import Path
 import shutil
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from html import escape
 import json
-from site_seo import apply_site_seo, canonical_url
+from site_seo import apply_site_seo, render_site_redirect
 
 root=Path(__file__).parent
 seo_config=json.loads((root/'seo-config.json').read_text(encoding='utf-8'))
@@ -18,10 +17,7 @@ public.mkdir()
 
 def redirect(target, page_name):
     """A tiny page that forwards old addresses to their new home."""
-    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{escape(canonical_url(page_name,seo_config["site_url"]),quote=True)}">'
-            f'<title>Bigfoot Group</title></head><body><p><a href="{target}">Continue to Bigfoot Group</a></p>'
-            f'<script>location.replace("{target}"+location.hash)</script></body></html>')
+    return render_site_redirect(target, page_name, seo_config)
 
 # Every website is published under its own folder name, e.g. sites/BigFootGroup -> /BigFootGroup/.
 main='BigFootGroup'

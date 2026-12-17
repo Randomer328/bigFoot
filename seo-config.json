@@ -1,5 +1,13 @@
 {
   "site_url": "https://randomer328.github.io/bigFoot/BigFootGroup/",
+  "redirects": {
+    "land-transit.html": "solutions.html#transportation",
+    "freight-forwarding.html": "solutions.html#3pl",
+    "custom-clearance.html": "solutions.html#3pl",
+    "warehousing.html": "solutions.html#warehousing",
+    "packers-and-movers.html": "solutions.html#supply-chain",
+    "other-expertise.html": "solutions.html#supply-chain"
+  },
   "organization": {
     "name": "Bigfoot Group",
     "logo": "assets/images/bigfoot-logo-color-lossless.webp",

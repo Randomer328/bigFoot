@@ -64,6 +64,44 @@ class SeoTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 seo.canonical_url('index.html', value)
 
+    def test_service_redirect_has_immediate_fallback_and_destination_canonical(self):
+        config = {'site_url': SITE, 'redirects': {'old.html': 'solutions.html#3pl'}}
+        result = seo.render_site_redirect('old.html', 'old.html', config)
+        self.assertIn('content="0;url=solutions.html#3pl"', result)
+        self.assertIn('href="solutions.html#3pl"', result)
+        self.assertIn('rel="canonical" href="' + SITE + 'solutions.html"', result)
+        self.assertIn('location.replace("solutions.html#3pl")', result)
+        self.assertNotIn('location.hash', result, 'Old anchors must not overwrite a Solutions section')
+
+    def test_legacy_aliases_redirect_directly_and_unmapped_pages_keep_their_hash(self):
+        config = {'site_url': SITE, 'redirects': {'old.html': 'solutions.html#warehousing'}}
+        for prefix in ['BigFootGroup/', '../BigFootGroup/']:
+            result = seo.render_site_redirect(prefix + 'old.html', 'old.html', config)
+            self.assertIn('location.replace("' + prefix + 'solutions.html#warehousing")', result)
+            self.assertIn('rel="canonical" href="' + SITE + 'solutions.html"', result)
+            self.assertNotIn('location.hash', result)
+        result = seo.render_site_redirect('BigFootGroup/about-us.html', 'about-us.html', config)
+        self.assertIn('location.replace("BigFootGroup/about-us.html"+location.hash)', result)
+        self.assertIn('rel="canonical" href="' + SITE + 'about-us.html"', result)
+
+    def test_configured_service_redirect_is_excluded_from_sitemap_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)
+            site = public / 'BigFootGroup'
+            site.mkdir()
+            (site / 'old.html').write_text('<html><head></head><body>Obsolete detail.</body></html>', encoding='utf-8')
+            (site / 'solutions.html').write_text('<html><head></head><body><section id="3pl">Keep the current service.</section></body></html>', encoding='utf-8')
+            config = {'site_url': SITE, 'organization': {'logo': 'assets/logo.png'}, 'redirects': {'old.html': 'solutions.html#3pl'}}
+            urls = seo.apply_site_seo(site, public, config)
+            self.assertEqual(urls, [SITE + 'solutions.html'])
+            result = (site / 'old.html').read_text()
+            self.assertNotIn('Obsolete detail.', result)
+            self.assertIn('content="0;url=solutions.html#3pl"', result)
+            self.assertIn('rel="canonical" href="' + SITE + 'solutions.html"', result)
+            self.assertEqual(result.count('rel="canonical"'), 1)
+            seo.apply_site_seo(site, public, config)
+            self.assertEqual((site / 'old.html').read_text(), result)
+
 
 if __name__ == '__main__':
     unittest.main()

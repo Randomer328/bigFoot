@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.canonicals = []
         self.descriptions = []
         self.noindex = False
+        self.redirect = False
         self.h1 = 0
         self.in_title = False
         self.title = ''
@@ -42,6 +43,8 @@ class Page(HTMLParser):
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonicals.append(attrs.get('href', ''))
         if tag == 'meta':
+            if attrs.get('http-equiv', '').lower() == 'refresh':
+                self.redirect = True
             name = attrs.get('name', '').lower()
             if name == 'description':
                 self.descriptions.append(attrs.get('content', ''))
@@ -71,14 +74,15 @@ def audit():
             errors.append(f'{path.name}: {message}')
         if not page.title.strip():
             error('missing title')
-        if len(page.descriptions) != 1 or not page.descriptions[0].strip():
+        if not page.redirect and (len(page.descriptions) != 1 or not page.descriptions[0].strip()):
             error('expected one nonempty meta description')
         if page.h1 != 1:
             error(f'expected one h1; found {page.h1}')
-        canonical = canonical_url(path.name, config['site_url'])
+        destination = config.get('redirects', {}).get(path.name, path.name)
+        canonical = canonical_url(urlsplit(destination).path, config['site_url'])
         if page.canonicals != [canonical]:
             error('canonical does not match the configured public URL')
-        if not page.noindex:
+        if not page.noindex and not page.redirect:
             expected.add(canonical)
         for image in page.images:
             if 'alt' not in image:
@@ -110,8 +114,8 @@ def audit():
                     pages_target = pages[target]
                 if unquote(parsed.fragment) not in pages_target.ids:
                     error(f'missing destination anchor: {href}')
-    for label, values in [('title', [p.title for p in pages.values()]),
-                          ('description', [p.descriptions[0] for p in pages.values() if p.descriptions])]:
+    for label, values in [('title', [p.title for p in pages.values() if not p.redirect]),
+                          ('description', [p.descriptions[0] for p in pages.values() if p.descriptions and not p.redirect])]:
         for value, count in Counter(values).items():
             if count > 1:
                 errors.append(f'Duplicate {label}: {value}')
