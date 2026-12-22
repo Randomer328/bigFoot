@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 · Navy Panels with Preview — Menu lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="menu.css">
+<style>
+.nav{position:relative}
+.ind{position:absolute;bottom:0;height:3px;background:var(--red);left:0;width:0;opacity:0;transition:left .3s cubic-bezier(.2,.7,.2,1),width .3s cubic-bezier(.2,.7,.2,1),opacity .2s;pointer-events:none}
+.nav>a:not(.quote):after,.dd-btn:after{display:none}
+.navy{background:var(--navy);color:#fff;box-shadow:0 20px 40px #0b223833}
+.dd[data-dd=group] .dd-panel{left:-120px}
+.pv{display:grid;grid-template-columns:300px 300px}
+.pv-list{padding:14px 0;border-right:1px solid #ffffff1f}
+.pv-list a,.pv-list .row{display:flex;justify-content:space-between;align-items:center;padding:11px 24px;font-size:15px;font-weight:600;color:#c9d7e3;transition:color .15s,background .15s}
+.pv-list a:after{content:"→";opacity:0;transform:translateX(-6px);transition:.2s;color:#ff8a8f}
+.pv-list a.on,.pv-list a:hover,.pv-list a:focus-visible{color:#fff;background:#ffffff0d}
+.pv-list a.on:after,.pv-list a:hover:after{opacity:1;transform:none}
+.pv-list .all{border-top:1px solid #ffffff1f;margin-top:8px;padding-top:14px;color:#fff;font-weight:700}
+.pv-pane{padding:28px 28px 30px;display:flex;flex-direction:column}
+.pv-pane .k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f1b48c}
+.pv-pane h4{margin:10px 0 8px;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.pv-pane p{margin:0;color:#c9d7e3;font-size:15px}
+.pv-pane .sub{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pv-pane .sub a{border:1px solid #ffffff40;padding:6px 10px;font-size:13px;font-weight:700}
+.pv-pane .sub a:hover{background:#fff;color:var(--navy)}
+.pv-pane .go{margin-top:auto;padding-top:24px;font-weight:700;font-size:14px;color:#fff;display:inline-flex;gap:8px}
+.navy-esg{display:grid;grid-template-columns:repeat(3,200px)}
+.navy-esg div{padding:22px 24px;border-right:1px solid #ffffff1f}.navy-esg div:last-child{border:0}
+.navy-esg .h{display:block;font-weight:800;font-size:16px;margin-bottom:4px}
+.navy-esg p{margin:0 0 14px;font-size:13px;color:#a9bccc}
+.navy-esg .c{font-size:14px;font-weight:600;color:#f1b48c;display:inline-flex;gap:8px}
+.navy-esg a:hover{color:#fff}
+.navy-svc{min-width:280px;padding:10px 0}
+.navy-svc a{display:block;padding:12px 24px}
+.navy-svc a:hover{background:#ffffff0d}
+.navy-svc b{display:block}.navy-svc small{color:#a9bccc}
+.dd.right .dd-panel{left:auto;right:0}
+</style></head>
+<body>
+<div class="lab-bar"><div class="in"><span><strong>Header menu — design lab</strong> · S3: Navy Panels with Preview</span><nav><a href="index.html">Overview</a><a href="s1-refined-dropdowns.html">S1</a><a href="s2-mega-menu.html">S2</a><a href="s3-navy-preview.html" aria-current="page">S3</a><a href="c1-country-flyout.html">C1</a><a href="c2-country-mega-map.html">C2</a><a href="c3-country-cards.html">C3</a></nav></div></div>
+<div class="lab-note"><b>Navy Panels with Preview.</b> Same items in dark navy panels. A red indicator slides along under the menu as you move across it. In Our Group, hovering a company shows a preview of its tagline and a direct link.</div>
+<header class="hd">
+  <a class="brand" href="../../index.html" aria-label="Bigfoot home"><img src="../../../assets/images/bigfoot-logo-color.png" alt="Bigfoot — Supply Chain Enablers"></a>
+  <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="Main navigation"><a href="../../index.html#who-we-are">Who We Are</a><a href="../../solutions.html">What We Do</a><div class="dd " data-dd="group"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="p-group">Our Group <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dd-panel" id="p-group"><div class="d-only"><div class="navy pv" data-tab-scope><div class="pv-list"><a href="../../index.html" data-tab="c0">Bigfoot Logistic</a><a href="../../bigfoot-shipping.html" data-tab="c1">Bigfoot Shipping</a><a href="../../bigfoot-international.html" data-tab="c2">Bigfoot International</a><a href="../../bigfoot-worldwide.html" data-tab="c3">Bigfoot Worldwide</a><a href="../../bigfoot-engineering.html" data-tab="c4">Bigfoot Engineering</a><a href="../../../Meats/index.html" data-tab="c5">Bigfoot Meats</a><a href="../../bigfoot-trading.html" data-tab="c6">Bigfoot Trading</a><a class="all" href="../../index.html#group">Explore our group</a></div><div><div class="pv-pane" data-pane="c0" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Logistic</h4><p>Supply Chain Enablers.</p><a class="go" href="../../index.html">Visit Bigfoot Logistic <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c1" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Shipping</h4><p>Across Oceans. Beyond Boundaries.</p><a class="go" href="../../bigfoot-shipping.html">Visit Bigfoot Shipping <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c2" hidden><span class="k">Bigfoot group</span><h4>Bigfoot International</h4><p>A new chapter is taking shape.</p><a class="go" href="../../bigfoot-international.html">Visit Bigfoot International <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c3" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Worldwide</h4><p>Connecting Markets. Expanding Horizons.</p><a class="go" href="../../bigfoot-worldwide.html">Visit Bigfoot Worldwide <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c4" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Engineering</h4><p>Driving Performance. Delivering Reliability.</p><a class="go" href="../../bigfoot-engineering.html">Visit Bigfoot Engineering <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c5" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Meats</h4><p>Premium Quality. Trusted Origins.</p><div class="sub"><a href="../../../Meats/index.html">Bigfoot Meats SG</a><a href="../../../Australia/index.html">Bigfoot Meats AU</a></div><a class="go" href="../../../Meats/index.html">Visit Bigfoot Meats <span aria-hidden="true">→</span></a></div><div class="pv-pane" data-pane="c6" hidden><span class="k">Bigfoot group</span><h4>Bigfoot Trading</h4><p>Trusted Trade. Endless Opportunities.</p><a class="go" href="../../bigfoot-trading.html">Visit Bigfoot Trading <span aria-hidden="true">→</span></a></div></div></div></div><div class="m-only m-list"><a href="../../index.html#group">Explore our group <span aria-hidden="true">→</span></a><a href="../../index.html">Bigfoot Logistic</a><a href="../../bigfoot-shipping.html">Bigfoot Shipping</a><a href="../../bigfoot-international.html">Bigfoot International</a><a href="../../bigfoot-worldwide.html">Bigfoot Worldwide</a><a href="../../bigfoot-engineering.html">Bigfoot Engineering</a><div class="m-head">Bigfoot Meats</div><a class="m-sub" href="../../../Meats/index.html">Bigfoot Meats SG</a><a class="m-sub" href="../../../Australia/index.html">Bigfoot Meats AU</a><a href="../../bigfoot-trading.html">Bigfoot Trading</a></div></div></div><div class="dd " data-dd="esg"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="p-esg">ESG <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dd-panel" id="p-esg"><div class="d-only"><div class="navy navy-esg"><div><a class="h" href="../../esg.html#environment">Environment</a><p>Fleet, energy and emissions.</p><a class="c" href="../../sustainability.html">Sustainability <span aria-hidden="true">→</span></a></div><div><a class="h" href="../../esg.html#social">Social</a><p>People and the communities we serve.</p><a class="c" href="../../community.html">Community <span aria-hidden="true">→</span></a></div><div><a class="h" href="../../esg.html#governance">Governance</a><p>Safety, compliance and conduct.</p><a class="c" href="../../safety.html">Safety <span aria-hidden="true">→</span></a></div></div></div><div class="m-only m-list"><div class="m-head">Environment</div><a href="../../esg.html#environment">Environment overview</a><a class="m-sub" href="../../sustainability.html">Sustainability</a><div class="m-head">Social</div><a href="../../esg.html#social">Social overview</a><a class="m-sub" href="../../community.html">Community</a><div class="m-head">Governance</div><a href="../../esg.html#governance">Governance overview</a><a class="m-sub" href="../../safety.html">Safety</a></div></div></div><a href="../../people.html">Career</a><div class="dd right" data-dd="services"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="p-services">Services <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dd-panel" id="p-services"><div class="d-only"><div class="navy navy-svc"><a href="../../../Meats/index.html"><b>Bigfoot Meats SG</b><small>Online meat store</small></a><a href="../../index.html#bigfoot-telco"><b>Bigfoot Telco</b><small>M1 prepaid distribution</small></a></div></div><div class="m-only m-list"><a href="../../../Meats/index.html">Bigfoot Meats SG</a><a href="../../index.html#bigfoot-telco">Bigfoot Telco</a></div></div></div><a class="quote" href="../../contact.html?topic=Logistics">Request a Quote <span aria-hidden="true">↗</span></a></nav>
+</header>
+<section class="demo-hero"><img src="../../assets/hero-port-fuso-orange-reefers-v11.png" alt=""><div><h1>Supply Chain<br>Enablers.</h1><p>Beyond logistics. Enabling supply chains that perform, adapt and grow.</p></div></section>
+<script src="menu.js"></script><script>(function(){var nav=document.querySelector('.nav'),ind=document.createElement('span');ind.className='ind';nav.appendChild(ind);
+var items=[].slice.call(nav.querySelectorAll(':scope>a:not(.quote), :scope>.dd>.dd-btn'));
+function to(el){var r=el.getBoundingClientRect(),n=nav.getBoundingClientRect();ind.style.left=(r.left-n.left+12)+'px';ind.style.width=(r.width-24)+'px';ind.style.opacity=1}
+items.forEach(function(el){(el.closest('.dd')||el).addEventListener('mouseenter',function(){to(el)});el.addEventListener('focus',function(){to(el)})});
+nav.addEventListener('mouseleave',function(){var o=nav.querySelector('.dd.open .dd-btn');o?to(o):ind.style.opacity=0});
+var o=nav.querySelector('.dd.open .dd-btn');if(o)to(o);})();</script>
+</body></html>

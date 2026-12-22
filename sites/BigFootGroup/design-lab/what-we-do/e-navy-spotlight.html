@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E · Navy Spotlight — What we do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<style>
+.spot{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--navy);color:#fff;text-decoration:none;position:relative}
+.spot-body{padding:56px;display:flex;flex-direction:column}
+.spot .tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f1b48c}
+.spot .tag:before{content:"";width:22px;height:2px;background:var(--orange)}
+.spot h3{margin:18px 0 16px;font-size:clamp(34px,3.8vw,52px);line-height:1;letter-spacing:-.045em}
+.spot p{margin:0;font-size:18px;color:#c6d5e2;max-width:40ch}
+.spot .specs{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0;border-top:1px solid #ffffff26}
+.spot .specs div{padding:18px 16px 0 0}
+.spot .specs div+div{padding-left:16px;border-left:1px solid #ffffff26}
+.spot .specs b{display:block;font-size:20px;letter-spacing:-.02em}
+.spot .specs span{font-size:14px;color:#9fb6c9}
+.spot .text-link{color:#fff;margin-top:auto;align-self:start}
+.spot-ph{position:relative;min-height:460px;overflow:hidden}
+.spot-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.spot:hover .spot-ph img{transform:scale(1.03)}
+.rail-label{display:flex;justify-content:space-between;align-items:baseline;margin:72px 0 0;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.rail-label h4{margin:0;font-size:15px;font-weight:800;letter-spacing:.02em}
+.rail-label span{font-size:14px;color:var(--muted)}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.rail li+li{border-left:1px solid var(--line)}
+.rail a{display:flex;flex-direction:column;height:100%;padding:28px 24px 32px;text-decoration:none;transition:background .2s}
+.rail li:first-child a{padding-left:0}
+.rail a:hover{background:var(--paper)}
+.rail li:first-child a:hover{background:none}
+.rail .n{font-size:13px;font-weight:700;color:var(--red);margin-bottom:40px}
+.rail h3{margin:0 0 10px;font-size:20px;line-height:1.15;letter-spacing:-.025em}
+.rail p{margin:0 0 24px;font-size:15px;color:var(--muted)}
+.rail .go{margin-top:auto;font-size:20px;color:var(--red);transition:transform .25s}
+.rail a:hover .go{transform:translateX(5px)}
+@media (max-width:1000px){
+  .spot{grid-template-columns:1fr}.spot-ph{min-height:300px;order:-1}.spot-body{padding:32px 24px}
+  .rail{grid-template-columns:1fr 1fr}
+  .rail li,.rail li+li{border-left:0;border-bottom:1px solid var(--line)}
+  .rail li:nth-child(even){border-left:1px solid var(--line)}
+  .rail a,.rail li:first-child a{padding:24px 20px}
+  .rail .n{margin-bottom:16px}
+}
+@media (max-width:560px){
+  .rail{grid-template-columns:1fr}.rail li:nth-child(even){border-left:0}
+  .rail a,.rail li:first-child a{padding:22px 0}
+  .spot .specs{grid-template-columns:1fr}.spot .specs div+div{border-left:0;padding-left:0}
+}
+</style></head>
+<body>
+<div class="lab-bar"><div class="container"><span><strong>What we do — design lab</strong> · Variant E</span><nav><a href="index.html">Overview</a><a href="a-photo-mosaic.html">A</a><a href="b-editorial-index.html">B</a><a href="c-the-chain.html">C</a><a href="d-service-explorer.html">D</a><a href="e-navy-spotlight.html" aria-current="page">E</a></nav></div></div>
+<div class="lab-note"><div class="container"><b>Navy Spotlight.</b> Says plainly that cold chain comes first: a full-width navy feature with the reefer fleet. The other five sit below in a slim ruled rail, not five more cards. This variant follows the 70 / 20 / 10 white–navy–accent balance most closely.</div></div>
+
+<section class="wwd" id="what-we-do"><div class="container">
+  <p class="kicker">What we do</p>
+  <h2>One Chain.<br><em>Six Ways We Strengthen It.</em></h2>
+
+  <a class="spot" href="../../solutions.html#cold-chain">
+    <div class="spot-body">
+      <span class="tag">01 · Our core strength</span>
+      <h3>Cold-Chain Solutions</h3>
+      <p>Chilled and frozen cargo kept within range — from the port, through storage, to the shelf.</p>
+      <div class="specs">
+        <div><b>Chilled</b><span>Fresh produce, dairy</span></div>
+        <div><b>Frozen</b><span>Meat, seafood</span></div>
+        <div><b>Ambient</b><span>Dry goods</span></div>
+      </div>
+      <span class="text-link">Explore cold chain <span aria-hidden="true">→</span></span>
+    </div>
+    <div class="spot-ph"><img src="../../assets/hero-port-fuso-orange-reefers-v11.png" alt="Bigfoot refrigerated trucks lined up at the port"></div>
+  </a>
+
+  <div class="rail-label"><h4>Connected around it</h4><span>Use one, or several together</span></div>
+  <ul class="rail">
+    <li><a href="../../solutions.html#3pl"><span class="n">02</span><h3>Integrated Logistics</h3><p>Transport, storage and freight under one point of contact.</p><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="../../solutions.html#transportation"><span class="n">03</span><h3>Transport &amp; Distribution</h3><p>Portside haulage and dependable onward distribution.</p><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="../../solutions.html#warehousing"><span class="n">04</span><h3>Warehousing</h3><p>Storage and inventory handling linked to distribution.</p><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="../../freight-forwarding.html"><span class="n">05</span><h3>Freight &amp; Customs</h3><p>Air and sea freight, documentation and clearance.</p><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="../../solutions.html#supply-chain"><span class="n">06</span><h3>Supply-Chain Solutions</h3><p>Planning around how your business actually runs.</p><span class="go" aria-hidden="true">→</span></a></li>
+  </ul>
+</div></section>
+</body></html>

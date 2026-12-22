@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · The Chain — What we do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<style>
+.chain{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}
+/* wrapper band: integrated + supply chain */
+.wrap-band{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff}
+.wrap-band a{display:flex;gap:20px;align-items:baseline;padding:26px 32px;text-decoration:none;transition:background .2s}
+.wrap-band a+a{border-left:1px solid #ffffff22}
+.wrap-band a:hover{background:#ffffff0d}
+.wrap-band .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8fb0c9}
+.wrap-band h3{margin:0 0 4px;font-size:22px;letter-spacing:-.025em}
+.wrap-band p{margin:0;font-size:15px;color:#c3d3e0}
+.wrap-band .go{margin-left:auto;color:#fff;opacity:.6}
+.wrap-label{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 0 28px}
+.wrap-label:before,.wrap-label:after{content:"";flex:1;height:1px;background:var(--line)}
+/* stages */
+.stage{position:relative;padding:0 28px 0 0;text-decoration:none;display:flex;flex-direction:column}
+.stage+.stage{padding-left:28px;border-left:1px dashed #c3ced6}
+.stage .ph{aspect-ratio:16/10;overflow:hidden;background:var(--navy);margin-bottom:22px}
+.stage .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.stage:hover .ph img{transform:scale(1.04)}
+.stage .step{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.stage .step i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--red);font-size:12px;letter-spacing:0}
+.stage h3{margin:0 0 8px;font-size:26px;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.stage p{margin:0 0 18px;color:var(--muted);font-size:16px}
+.stage .text-link{margin-top:auto;align-self:start}
+.stage .ph-wrap{position:relative}
+.stage:not(.last) .ph-wrap:after{content:"→";position:absolute;right:-45px;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--red);font-weight:700}
+/* cold band */
+.cold{grid-column:1/-1;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-decoration:none;background:var(--ice);border-top:3px solid var(--ice-ink)}
+.cold-intro{padding:32px 28px 32px 32px}
+.cold-intro .core{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ice-ink)}
+.cold-intro h3{margin:10px 0 8px;font-size:30px;letter-spacing:-.035em;line-height:1.05}
+.cold-intro p{margin:0 0 18px;color:#3f5d72}
+.cold-track{grid-column:2/4;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:16px;border-left:1px dashed #9cc4dd}
+.cold-line{position:relative;height:10px;background:linear-gradient(90deg,#9fd0ee,#4c9ccc 50%,#24719f)}
+.cold-line span{position:absolute;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ice-ink)}
+.cold-marks{display:flex;justify-content:space-between;font-size:14px;color:#3f5d72}
+.cold-marks b{display:block;color:var(--ink);font-size:16px}
+.cold-zones{display:flex;gap:10px;flex-wrap:wrap}
+.cold-zones span{font-size:13px;font-weight:700;padding:6px 12px;background:#fff;color:var(--ice-ink)}
+.cold:hover .text-link span{transform:translateX(4px)}
+@media (max-width:900px){
+  .chain{grid-template-columns:1fr}
+  .wrap-band{grid-template-columns:1fr}.wrap-band a+a{border-left:0;border-top:1px solid #ffffff22}
+  .stage,.stage+.stage{padding:0 0 32px 28px;border-left:2px solid var(--line);margin-left:6px}
+  .stage:not(.last) .ph-wrap:after{display:none}
+  .stage .ph{aspect-ratio:16/8}
+  .cold{grid-template-columns:1fr}.cold-track{grid-column:1;border-left:0;border-top:1px dashed #9cc4dd;padding-top:24px}
+}
+</style></head>
+<body>
+<div class="lab-bar"><div class="container"><span><strong>What we do — design lab</strong> · Variant C</span><nav><a href="index.html">Overview</a><a href="a-photo-mosaic.html">A</a><a href="b-editorial-index.html">B</a><a href="c-the-chain.html" aria-current="page">C</a><a href="d-service-explorer.html">D</a><a href="e-navy-spotlight.html">E</a></nav></div></div>
+<div class="lab-note"><div class="container"><b>The Chain.</b> The headline promises a chain, so the layout draws one. Stages run left to right, cold chain runs underneath as the thread that keeps temperature across every handover, and the two advisory services sit above as the layer that manages it all.</div></div>
+
+<section class="wwd" id="what-we-do"><div class="container">
+  <p class="kicker">What we do</p>
+  <h2>One Chain.<br><em>Six Ways We Strengthen It.</em></h2>
+  <p class="lede">From the border to the shelf. Use one link, or let us run the whole chain.</p>
+
+  <div class="chain">
+    <div class="wrap-band">
+      <a href="../../solutions.html#3pl"><span class="n">02</span><div><h3>Integrated Logistics</h3><p>One point of contact across every stage below.</p></div><span class="go" aria-hidden="true">→</span></a>
+      <a href="../../solutions.html#supply-chain"><span class="n">06</span><div><h3>Supply-Chain Solutions</h3><p>Planning the chain around how your business runs.</p></div><span class="go" aria-hidden="true">→</span></a>
+    </div>
+    <div class="wrap-label">Across every stage</div>
+
+    <a class="stage" href="../../freight-forwarding.html">
+      <div class="ph-wrap"><div class="ph"><img src="../../../assets/images/2025/12/5.png" alt="" loading="lazy"></div></div>
+      <span class="step"><i>1</i>Arrive &amp; clear</span>
+      <h3>Freight &amp; Customs</h3>
+      <p>Air and sea freight, with documentation and border requirements handled.</p>
+      <span class="text-link">Freight &amp; customs <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="stage" href="../../solutions.html#transportation">
+      <div class="ph-wrap"><div class="ph"><img src="../../../assets/images/2025/12/2.jpg" alt="" loading="lazy"></div></div>
+      <span class="step"><i>2</i>Move</span>
+      <h3>Transport &amp; Distribution</h3>
+      <p>Portside haulage and dependable distribution to the next point.</p>
+      <span class="text-link">Transport <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="stage last" href="../../solutions.html#warehousing">
+      <div class="ph-wrap"><div class="ph"><img src="../../../assets/images/2025/12/7.jpg" alt="" loading="lazy"></div></div>
+      <span class="step"><i>3</i>Store &amp; release</span>
+      <h3>Warehousing</h3>
+      <p>Storage and inventory handling linked directly to distribution.</p>
+      <span class="text-link">Warehousing <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="cold" href="../../solutions.html#cold-chain">
+      <div class="cold-intro">
+        <span class="core">01 · Our core strength</span>
+        <h3>Cold-Chain Solutions</h3>
+        <p>Temperature held at every handover — not just in storage.</p>
+        <span class="text-link">Cold chain <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="cold-track" aria-hidden="true">
+        <div class="cold-zones"><span>Chilled</span><span>Frozen</span><span>Ambient</span></div>
+        <div class="cold-line"><span style="left:0"></span><span style="left:50%"></span><span style="left:100%"></span></div>
+        <div class="cold-marks"><div><b>Port</b>Reefer pickup</div><div style="text-align:center"><b>Road</b>Refrigerated fleet</div><div style="text-align:right"><b>Store</b>Cold rooms</div></div>
+      </div>
+    </a>
+  </div>
+</div></section>
+</body></html>

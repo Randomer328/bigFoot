@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 · Navy Veil — What we do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<style>
+.mosaic-head{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.mosaic-head .lede{margin:0;justify-self:end}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:300px;gap:12px}
+.tile{position:relative;overflow:hidden;color:#fff;text-decoration:none;background:var(--navy);grid-column:span 4;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b223800 35%,#0b2238d9 100%);transition:opacity .4s}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.05)}
+.cnt{position:relative}
+.idx{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.75;margin-bottom:8px}
+.tile h3{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-weight:800;display:flex;justify-content:space-between;gap:16px;align-items:end}
+.arr{font-size:22px;font-weight:500;transition:transform .25s}
+.tile:hover .arr,.tile:focus-visible .arr{transform:translateX(5px)}
+.tile p{margin:0;max-width:44ch;font-size:15px;line-height:1.5;color:#dbe6ef}
+.tile ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:14px;font-weight:600}
+.tile li{display:flex;gap:10px;align-items:center}
+.tile li:before{content:"";width:6px;height:6px;background:var(--orange);flex:none}
+.tile.feature{grid-column:span 8;grid-row:span 2;padding:44px}
+.tile.feature:after{background:linear-gradient(90deg,#0b2238e6 0%,#0b2238a6 45%,#0b223810 75%),linear-gradient(180deg,#0b223800 50%,#0b2238b3 100%)}
+.tile.feature h3{font-size:clamp(32px,3.6vw,48px);justify-content:flex-start}
+.tile.feature .lead{font-size:18px;max-width:46ch;margin-top:12px}
+.badge{position:absolute;top:28px;left:28px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;display:flex;gap:8px;align-items:center}
+.badge:before{content:"";width:8px;height:8px;background:var(--red)}
+.temps{display:flex;margin-top:24px;border-top:1px solid #ffffff40;padding-top:18px;font-size:14px}
+.temps div{padding-right:28px;margin-right:28px;border-right:1px solid #ffffff30}
+.temps div:last-child{border:0}
+.temps b{display:block;font-size:20px;letter-spacing:-.02em}
+.tile.wide{grid-column:span 4}
+@media (max-width:960px){
+  .mosaic-head{grid-template-columns:1fr;gap:0}.mosaic-head .lede{justify-self:start;margin-top:20px}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(300px,auto)}
+  .tile,.tile.wide{grid-column:span 1}.tile.feature{grid-column:span 2;grid-row:span 1;min-height:520px}
+}
+@media (max-width:600px){
+  .mosaic{grid-template-columns:1fr}
+  .tile,.tile.feature,.tile.wide{grid-column:span 1}.tile.feature{padding:28px}
+  .badge{top:20px;left:20px}
+  .temps div{padding-right:14px;margin-right:14px}
+}
+
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.more-in{overflow:hidden;min-height:0}
+.tile:hover .more,.tile:focus-visible .more{grid-template-rows:1fr}
+@media (hover:none),(max-width:960px){.more{grid-template-rows:1fr}.more-in>*{opacity:1!important;transform:none!important}}
+
+/* H2 — Navy Veil: a solid navy wash fades over the photo, a red rule draws under the title, lines stagger in */
+.tile:before{content:"";position:absolute;inset:0;z-index:-1;background:#0b2238;opacity:0;transition:opacity .45s}
+.tile:not(.feature):hover:before,.tile:not(.feature):focus-visible:before{opacity:.88}
+.tile.feature:hover:before,.tile.feature:focus-visible:before{opacity:.35}
+.tile:hover img,.tile:focus-visible img{filter:grayscale(.5)}
+.rule{display:block;height:2px;width:0;background:var(--red);margin-top:14px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .rule,.tile:focus-visible .rule{width:48px}
+.tile.feature .rule{display:none}
+.more-in p{padding-top:14px}
+.more-in>*,.more-in li{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .4s}
+.tile:hover .more-in>*,.tile:focus-visible .more-in>*{opacity:1;transform:none;transition-delay:.15s}
+.tile:hover .more-in li,.tile:focus-visible .more-in li{opacity:1;transform:none}
+.tile:hover li:nth-child(1){transition-delay:.22s}.tile:hover li:nth-child(2){transition-delay:.29s}.tile:hover li:nth-child(3){transition-delay:.36s}
+@media (hover:none),(max-width:960px){.more-in li{opacity:1;transform:none}.rule{width:48px}}
+</style></head>
+<body>
+<div class="lab-bar"><div class="container"><span><strong>What we do — design lab</strong> · Variant A2: Navy Veil</span><nav><a href="index.html">Overview</a><a href="a-photo-mosaic.html">A</a><a href="a1-hover-rise.html">A1</a><a href="a2-hover-veil.html" aria-current="page">A2</a><a href="a3-hover-drawer.html">A3</a></nav></div></div>
+<div class="lab-note"><div class="container"><b>Navy Veil.</b> On hover a navy wash fades over the photo and the image desaturates. A short red rule draws under the title, then the description and each bullet fade in one after another. Text is easiest to read here. Hover any tile, or Tab through with the keyboard.</div></div>
+
+<section class="wwd" id="what-we-do"><div class="container">
+  <div class="mosaic-head">
+    <div><p class="kicker">What we do</p><h2>One Chain.<br><em>Six Ways We Strengthen It.</em></h2></div>
+    <p class="lede">Cold-chain supply is our core strength. Use one capability, or connect several around your operation.</p>
+  </div>
+  <div class="mosaic">
+    <a class="tile feature" href="../../solutions.html#cold-chain"><img src="../../assets/hero-port-fuso-orange-reefers-v11.png" alt="Bigfoot refrigerated trucks lined up at the port"><span class="badge">Our core strength</span><div class="cnt"><span class="idx">01</span><h3>Cold-Chain Solutions <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><p class="lead">Our core strength. Protecting sensitive cargo through connected temperature-controlled supply.</p><div class="more"><div class="more-in"><ul><li>Temperature-controlled storage</li><li>Careful handling</li><li>Refrigerated movement</li></ul></div></div><div class="temps"><div><b>Chilled</b>Fresh &amp; dairy</div><div><b>Frozen</b>Meat &amp; seafood</div><div><b>Ambient</b>Dry goods</div></div></div></a>
+    <a class="tile " href="../../solutions.html#3pl"><img src="../../../assets/images/2025/12/6.jpg" alt="" loading="lazy"><div class="cnt"><span class="idx">02</span><h3>Integrated Logistics <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><div class="more"><div class="more-in"><p>Connect the moving parts of your operation with one logistics conversation.</p><ul><li>Transport and storage</li><li>Freight coordination</li><li>Customer requirements</li></ul></div></div></div></a>
+    <a class="tile " href="../../solutions.html#transportation"><img src="../../../assets/images/2025/12/2.jpg" alt="" loading="lazy"><div class="cnt"><span class="idx">03</span><h3>Transport &amp; Distribution <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><div class="more"><div class="more-in"><p>Dependable movement from portside to the next point in your supply chain.</p><ul><li>Portside operations</li><li>Cargo movement</li><li>Distribution coordination</li></ul></div></div></div></a>
+    <a class="tile wide" href="../../solutions.html#warehousing"><img src="../../../assets/images/2025/12/7.jpg" alt="" loading="lazy"><div class="cnt"><span class="idx">04</span><h3>Warehousing <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><div class="more"><div class="more-in"><p>Storage and handling that connect with your distribution needs.</p><ul><li>Storage and handling</li><li>Inventory organisation</li><li>Links to distribution</li></ul></div></div></div></a>
+    <a class="tile wide" href="../../freight-forwarding.html"><img src="../../../assets/images/2025/12/5.png" alt="" loading="lazy"><div class="cnt"><span class="idx">05</span><h3>Freight &amp; Customs Support <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><div class="more"><div class="more-in"><p>Coordination of air and sea freight, documentation and border requirements.</p><ul><li>Freight coordination</li><li>Documentation support</li><li>Customs requirements</li></ul></div></div></div></a>
+    <a class="tile wide" href="../../solutions.html#supply-chain"><img src="../../assets/corporate-operations-team.jpg" alt="" loading="lazy"><div class="cnt"><span class="idx">06</span><h3>Supply-Chain Solutions <span class="arr" aria-hidden="true">→</span></h3><span class="rule"></span><div class="more"><div class="more-in"><p>Bring people, infrastructure and information together around your business.</p><ul><li>Operational planning</li><li>Specialist coordination</li><li>Connected capabilities</li></ul></div></div></div></a>
+  </div>
+</div></section>
+</body></html>
