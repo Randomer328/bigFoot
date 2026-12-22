@@ -10,6 +10,7 @@ Each website has its own folder in `sites/`. The live address follows the folder
 | `sites/Meats/` | Bigfoot Meats SG | https://randomer328.github.io/bigFoot/Meats/ |
 | `sites/Australia/` | Bigfoot Australia | https://randomer328.github.io/bigFoot/Australia/ |
 | `sites/mockup/` | Medicare brand review preview | https://randomer328.github.io/bigFoot/mockup/ |
+| `sites/RewordedMockUp/` | Medicare mockup, plain professional wording | https://randomer328.github.io/bigFoot/RewordedMockUp/ |
 
 `archive/` holds past work that is no longer published (`original/`, `phase1/`, `public/`).
 

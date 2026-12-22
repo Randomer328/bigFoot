@@ -21,7 +21,7 @@ def redirect(target, page_name):
 
 # Every website is published under its own folder name, e.g. sites/BigFootGroup -> /BigFootGroup/.
 main='BigFootGroup'
-for folder in [main,'medicare','india','Meats','Australia','mockup']:
+for folder in [main,'medicare','india','Meats','Australia','mockup','RewordedMockUp']:
     shutil.copytree(sites/folder,public/folder)
 
 seo_urls=apply_site_seo(public/main,public,seo_config)
