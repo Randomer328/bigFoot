@@ -66,3 +66,8 @@
 /* service-tab photos keep their own shape: no grey box around them */
 .medicare .panel>img{width:auto;height:auto;max-width:100%;max-height:480px;min-height:0;background:none;object-fit:contain;justify-self:center;align-self:center;border-radius:12px}
 @media(max-width:760px){.medicare .panel>img{max-height:380px;height:auto}}
+
+/* header tagline beside the logo */
+.medicare .header .brand-label{display:block;font-size:13px;line-height:1.4;font-weight:500;max-width:240px;padding-left:16px}
+.medicare footer .footer-top p{margin:14px 0 0;padding:0;text-align:left}
+@media(max-width:1050px){.medicare .header .brand-label{display:none}}
