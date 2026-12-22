@@ -182,3 +182,7 @@ body.medicare{--red:#c4262e;--red-dark:#a01c24;--orange:#ee6418;--heading-blue:#
 .medicare footer .brand-label{display:none}
 .medicare footer .footer-top p{margin:14px 0 0;padding:0;text-align:left}
 @media(max-width:1050px){.medicare .header .brand-label{display:none}}
+
+/* Official WhatsApp green */
+body .float-contact{background:#25D366;color:#fff;box-shadow:0 4px 15px #25d36640}
+.group-context-cards a{color:inherit;text-decoration:underline;text-underline-offset:3px}

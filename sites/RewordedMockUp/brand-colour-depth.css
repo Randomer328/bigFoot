@@ -74,3 +74,7 @@
 
 /* booking note under the hero paragraph */
 .medicare .hero p.hero-booking-note{margin-top:12px}
+
+/* Official WhatsApp green */
+body .float-contact{background:#25D366;color:#fff;box-shadow:0 4px 15px #25d36640}
+.group-context-cards a{color:inherit;text-decoration:underline;text-underline-offset:3px}
