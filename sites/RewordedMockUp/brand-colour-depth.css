@@ -71,3 +71,6 @@
 .medicare .header .brand-label{display:block;font-size:13px;line-height:1.4;font-weight:500;max-width:240px;padding-left:16px}
 .medicare footer .footer-top p{margin:14px 0 0;padding:0;text-align:left}
 @media(max-width:1050px){.medicare .header .brand-label{display:none}}
+
+/* booking note under the hero paragraph */
+.medicare .hero p.hero-booking-note{margin-top:12px}
