@@ -10,6 +10,15 @@
  const header=document.querySelector('.header');
  function headerSize(){document.documentElement.style.setProperty('--header-offset',`${header.offsetHeight+20}px`);}
  if('ResizeObserver'in window)new ResizeObserver(headerSize).observe(header);headerSize();
+
+ /* Premium polish: header shadow on scroll + gentle scroll reveal */
+ const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>8);
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const reveals=[...document.querySelectorAll('.reveal')];
+ if('IntersectionObserver'in window&&!reduced.matches){
+  const io=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('in');io.unobserve(item.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  reveals.forEach(el=>io.observe(el));
+ }else reveals.forEach(el=>el.classList.add('in'));
  const tabs=[...document.querySelectorAll('[role=tab]')];
  const keys=tabs.map(t=>t.getAttribute('aria-controls'));
  function selectService(index,update=false,focus=false){
