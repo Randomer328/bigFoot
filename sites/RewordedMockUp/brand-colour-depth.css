@@ -78,3 +78,13 @@
 /* Official WhatsApp green */
 .medicare .float-contact,body .float-contact{background:#25D366;color:#fff;box-shadow:0 4px 15px #25d36640}
 .group-context-cards a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Review amendments: Vision & Mission, footer logo lockup matches header, email scope note */
+.medicare .vision-mission{display:grid;gap:18px;margin:26px 0 4px}
+.medicare .vision-mission>div{border-left:3px solid var(--brand-red,#b51236);padding:2px 0 2px 18px}
+.medicare .vision-mission h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-red,#b51236);margin:0 0 6px;font-family:inherit}
+.medicare .vision-mission p{margin:0;font-size:15.5px;line-height:1.7}
+.medicare footer .brand{display:flex;align-items:center;gap:18px}
+.medicare footer .brand-label{display:block;font-size:13px;line-height:1.4;font-weight:500;max-width:240px;padding-left:16px;border-left:1px solid #d9e5ee;color:var(--muted)}
+.medicare .email-scope{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+@media(max-width:1050px){.medicare footer .brand-label{display:none}}
