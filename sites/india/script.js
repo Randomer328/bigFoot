@@ -79,3 +79,17 @@
  document.getElementById('previous-photo').addEventListener('click',()=>showPhoto(photoIndex-1));document.getElementById('next-photo').addEventListener('click',()=>showPhoto(photoIndex+1));
  photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowRight'?1:-1));}});
 })();
+
+/* Hero slideshow */
+(function(){
+ const hero=document.querySelector('.india-hero');if(!hero)return;
+ const slides=[...hero.querySelectorAll('.hero-slide')],dots=[...hero.querySelectorAll('.hero-dot')],btn=hero.querySelector('.hero-pause');
+ if(slides.length<2)return;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)');let i=0,t=null,paused=rm.matches;const MS=7000;
+ function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});hero.classList.toggle('on-spice',i===1);dots.forEach((d,k)=>{d.classList.remove('is-active');if(k===i){void d.offsetWidth;d.classList.add('is-active')}})}
+ function play(){clearInterval(t);if(!paused)t=setInterval(()=>show(i+1),MS)}
+ dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);play()}));
+ function setP(p){paused=p;hero.classList.toggle('paused',p);btn.textContent=p?'▶':'❚❚';btn.setAttribute('aria-label',p?'Play slideshow':'Pause slideshow');play()}
+ btn.addEventListener('click',()=>setP(!paused));
+ setP(paused);
+})();

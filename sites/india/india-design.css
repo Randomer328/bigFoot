@@ -321,3 +321,42 @@ form textarea{resize:vertical}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.js .reveal{opacity:1;transform:none}}
 .panel>img.dock{object-position:68% 50%}
+
+/* Hero slideshow */
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero-slide.is-active{opacity:1}
+.hero-slide .hero-photo{z-index:auto;transform-origin:30% 55%}
+.hero-slide.is-active .hero-photo{animation:heroPan 9s ease-out forwards}
+@keyframes heroPan{from{transform:scale(1.045) translateX(-1.5%)}to{transform:scale(1) translateX(0)}}
+.hero-slide-spice{background:radial-gradient(ellipse at 72% 45%,#2a4a68 0%,#173654 45%,#0d2338 100%)}
+.spice-plates{position:absolute;right:max(40px,calc((100% - 1240px)/2));top:calc(50% - 40px);width:min(36vw,500px);aspect-ratio:1.2;transform:translateY(-62%)}
+.sp{position:absolute;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 22px 50px rgba(0,0,0,.38),0 0 0 6px rgba(255,255,255,.12);opacity:0;transform:scale(.8) translateY(20px)}
+.sp1{width:44%;left:0;top:6%}.sp2{width:38%;left:40%;top:0}.sp3{width:34%;right:0;top:20%}
+.sp4{width:32%;left:10%;bottom:0}.sp5{width:34%;left:46%;bottom:2%}
+.is-active .sp{animation:plateIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.is-active .sp2{animation-delay:.15s}.is-active .sp3{animation-delay:.3s}.is-active .sp4{animation-delay:.45s}.is-active .sp5{animation-delay:.6s}
+@keyframes plateIn{to{opacity:1;transform:none}}
+.hero-controls{position:absolute;right:max(48px,calc((100% - 1240px)/2));top:30px;display:flex;gap:10px;align-items:center;z-index:3}
+.hero-dot{width:34px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.hero-dot.is-active{background:rgba(255,255,255,.35)}
+.hero-dot.is-active:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:dotFill var(--slide-ms,7000ms) linear forwards}
+.paused .hero-dot.is-active:after{animation-play-state:paused}
+@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-pause{border:1px solid rgba(255,255,255,.4);background:rgba(16,45,71,.5);color:#fff;border-radius:50%;width:30px;height:30px;font-size:9px;cursor:pointer;margin-left:6px}
+@media(max-width:1100px){.spice-plates{width:60vw;opacity:.9}}
+@media(max-width:760px){.spice-plates{width:90vw;right:5vw;top:34%;transform:translateY(-50%);opacity:.28}.hero-controls{right:20px;top:18px}}
+@media(prefers-reduced-motion:reduce){.hero-slide.is-active .hero-photo{animation:none}.sp{opacity:1;transform:none}.hero-dot.is-active:after{animation:none;transform:none}}
+
+.india-hero.on-spice .hero-shade{opacity:.0;transition:opacity 1.2s}.hero-shade{transition:opacity 1.2s}
+@media(max-width:760px){.india-hero.on-spice .hero-shade{opacity:.55}}
+
+.hero-slide-spice{background:#0c1622}.hero-slide-spice .hero-photo{object-position:70% 50%}
+.hero-slide-spice.is-active .hero-photo{animation:heroPan 9s ease-out forwards}
+.india-hero.on-spice .hero-shade{opacity:.45}
+@media(max-width:760px){.hero-slide-spice .hero-photo{object-position:75% 50%;opacity:.55}.india-hero.on-spice .hero-shade{opacity:.5}}
+
+.hero-slide .hero-photo{object-position:50% 55%}
+.hero-slide-spice .hero-photo{left:auto;right:0;width:78%;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.hero-slide-spice{background:#0b0d12}
+@media(max-width:760px){.hero-slide-spice .hero-photo{width:100%;opacity:.45;-webkit-mask-image:none;mask-image:none}}
