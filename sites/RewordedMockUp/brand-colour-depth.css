@@ -88,3 +88,6 @@
 .medicare footer .brand-label{display:block;font-size:13px;line-height:1.4;font-weight:500;max-width:240px;padding-left:16px;border-left:1px solid #d9e5ee;color:var(--muted)}
 .medicare .email-scope{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
 @media(max-width:1050px){.medicare footer .brand-label{display:none}}
+/* Review round 2: BCLS/EMT card text on whole lines; small group labels in caps */
+@media(min-width:900px){.medicare .values .value p{max-width:none}}
+.medicare .group-context-cards article>span{text-transform:uppercase;letter-spacing:.07em;font-size:12px}
